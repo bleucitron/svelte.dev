@@ -165,6 +165,14 @@ publics.
 
 De manière alternative, vous pouvez [pré-rendre](page-options#prerender) les routes en question.
 
+### Modules non-JavaScript [!VO]Non-JavaScript modules
+
+Les imports `.txt`, `.html`, `.sql` et `.bin` sont traités par Vite plutôt que leur contenu soit par
+défaut [renvoyé tel
+quel](https://developers.cloudflare.com/workers/vite-plugin/reference/non-javascript-modules/).
+Ajoutez `?raw` à l'import pour obtenir le contenu du fichier en tant que chaîne de caractères, ou
+`?url` pour obtenir une URL pouvant être passée à [`read`]($app-server#read).
+
 ## Migrer depuis Workers Sites [!VO]Migrating from Workers Sites
 
 Cloudflare ne recommande plus d'utiliser les [Workers

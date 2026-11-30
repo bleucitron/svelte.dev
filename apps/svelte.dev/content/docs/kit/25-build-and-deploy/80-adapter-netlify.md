@@ -28,6 +28,7 @@ export default defineConfig({
 			adapter: adapter({
 				// Voir plus bas pour une explication de ces options
 				edge: false,
+				nodeVersion: 'nodejs24.x',
 				split: false,
 				publish: 'build'
 			})
@@ -43,6 +44,16 @@ export default defineConfig({
 Si vaut `true`, votre applicaction sera déployée en tant que [Netlify Edge
 Function](https://docs.netlify.com/build/edge-functions/overview/) plutôt qu'en fonction standard
 basée sur Node.
+
+Ne peut pas être combiné avec l'option `nodeVersion`.
+
+### `nodeVersion`
+
+La [version de
+Node.js](https://docs.netlify.com/build/functions/configuration/#nodejs-version-for-runtime)
+utilisée pour la fonction serverless. Les valeurs supportées sont `'nodejs22.x'` et `'nodejs24.x'`.
+
+Ne peut pas être combiné avec l'option `edge: true`.
 
 ### `split`
 

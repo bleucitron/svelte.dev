@@ -716,6 +716,7 @@ utilisant Svelte+TypeScript. Vous créez donc un fichier `index.d.ts` :
 import type { Component } from 'svelte';
 export declare const MyComponent: Component<{ foo: string }> {}
 ```
+
 Typer de cette manière permet aux IDEs comme VS Code ayant l'extension Svelte de fournir les
 fonctionnalités intellisense, et donc d'utiliser le composants comme ceci dans un fichier Svelte
 avec TypeScript :
@@ -724,6 +725,7 @@ avec TypeScript :
 <script lang="ts">
 	import { MyComponent } from "component-library";
 </script>
+
 <MyComponent foo={'bar'} />
 ```
 
