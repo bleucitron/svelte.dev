@@ -313,31 +313,51 @@ statique — la configuration n'est jamais exécutée :
 
 ## Utilitaires de gestion de paquets [!VO]Package manager helpers
 
-### `pnpm.allowBuilds`
+Les add-ons décrivent ce dont ils ont besoin ; les utilitaires choisissent le fichier et le format
+adéquats pour le gestionnaire de paquets du projet et sa version, et ne font rien d'autre là où ce
+n'est pas nécessaire.
 
-Renvoie une transformation pour `pnpm-workspace.yaml` qui ajoute des paquets à la config "allow
-builds". À utiliser avec `sv.files` lorsque le projet utilise pnpm.
+### `pm.allowBuilds`
 
-`cwd` est le projet cible : la version de pnpm qui y serait exécutée (via `pnpm --version`) décide
-de la forme, de sorte que le pin de l’invocateur de `packageManager` ne soit pas utilisé.
-L'utilitaire détecte la version de pnpm actuellement installée via `pnpm --version` :
+Permet aux paquets d'exécuter leurs scripts d'installation (les builds natifs comme `esbuild`,
+`sharp`). Passez le context `run` de l'add-on tel quel, aucune vérification de gestionnaire de
+paquet n'est nécessaire.
+
+```js
+// @noErrors
+import { pm } from '@sveltejs/sv-utils';
+
+// dans le `run({ sv, file, cwd, packageManager })` d'un add-on :
+pm.allowBuilds({ sv, file, cwd, packageManager, packages: ['my-native-dep'] });
+```
+
+Seul pnpm bloque les scripts d'installation aujourd'hui, les autres gestionnaires de paquets ne font
+rien. Avec pnpm, la version qui serait exécutée dans le `cwd` décide de la forme :
 
 - pnpm `>= 10.26` : écrit dans la map unifiée `allowBuilds` (`{ pkg: true }`), en migrant toute liste
 `onlyBuiltDependencies` vers la map.
 - pnpm de `10.5` à `10.25` : écrit dans la liste `onlyBuiltDependencies` legacy.
 - pnpm `< 10.5` : n'écrit rien
 
+### `pm.version`
+
+Renvoie `{ major, minor, patch, version }` pour le gestionnaire de paquets qui s'exécuterait dans
+`cwd` (pour que la version épinglée du projet soit prioritaire sur la version de l'invocateur), ou
+`undefined` lorsqu'inconnu. Les résultats sont gardés en mémoire.
+
+Préférez les utilitaires plus haut. N'utilisez `pm.version` que pour ce qui n'est pas couvert par
+les autres utilitaires, et traitez `undefined` comme "unknown", et non "old".
+
 ```js
 // @noErrors
-import { pnpm } from '@sveltejs/sv-utils';
+import { pm } from '@sveltejs/sv-utils';
 
-if (packageManager === 'pnpm') {
-	sv.file(
-		file.findUp('pnpm-workspace.yaml'),
-		pnpm.allowBuilds({ cwd, packages: ['my-native-dep'] })
-	);
-}
+const v = pm.version({ cwd, packageManager });
 ```
+
+> [!NOTE]
+> Le namespace `pnpm` (`pnpm.allowBuilds`, `pnpm.supportsWorkspaceSettings`) est déprécié en faveur
+> de `pm`.
 
 ## Demo pages
 

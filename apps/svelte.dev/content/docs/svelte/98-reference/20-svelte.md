@@ -1092,8 +1092,10 @@ Supprime le fork
 type MountOptions<
 	Props extends Record<string, any> = Record<string, any>,
 	Renderer = undefined
-> = (Renderer extends MountRenderer
-	? {
+> = (Renderer extends undefined
+	? MountDOMOptions
+	: Renderer extends MountRenderer
+		? {
 			/** Un custom renderer à utiliser à la place du DOM */
 			renderer: Renderer;
 			/**
@@ -1105,20 +1107,8 @@ type MountOptions<
 			 * immédiatement avant lui.
 			 */
 			anchor?: Node;
-	}
-	: {
-			/**
-			 * L'élément cible où le composant doit être monté.
-			 */
-			target: Document | Element | ShadowRoot;
-			/**
-			 * Un noeud optionnel dans `target`. Lorsque fourni, il est utilisé pour rendre le composant juste
-			 * immédiatement avant lui.
-			 */
-			anchor?: Node;
-			/** Un custom renderer à utiliser à la place du DOM */
-			renderer?: undefined;
-	}) & {
+			}
+		: MountDOMOptions) & {
 			/**
 			 * Permet la spécification des évènements.
 			 * @deprecated Utilisez plutôt les props de callback.

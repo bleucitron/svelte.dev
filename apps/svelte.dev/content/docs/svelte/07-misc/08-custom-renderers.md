@@ -287,7 +287,8 @@ de Svelte, parmi lesquelles les runes, les props, les [snippets](snippet), les c
 [contexte](context), les blocs [`{#if}`](if), [`{#each}`](each), [`{#key}`](key) et
 [`{#await}`](await), les [`<svelte:boundary>`](svelte-boundary), les
 [`<svelte:element>`](svelte-element), les [`attachements`](@attach), les [expressions
-`await`](await-expressions), et les directives `bind:` sur les composants.
+`await`](await-expressions), les directives `bind:` sur les composants, et les directives
+`bind:this` sur les éléments (qui vous donne le noeud élément du renderer).
 
 Les attributs comme `class`, `style`, `class:` et `style:` sont passés au renderer en tant
 qu'attributs (voir la section [Écrire un renderer](#Writing-a-renderer)). Les attributs
@@ -296,7 +297,7 @@ d'évènements comme `onclick` sont passés à la fonction `addEventListener` du
 Certaines fonctionnalités n'ont de sens que dans le DOM, et provoquent une erreur de compilation
 dans les composants utilisant un custom renderer :
 
-- `bind:` sur des éléments
+- `bind:` sur des éléments, sauf `bind:this`
 - les [transitions](transition) (`transition:`, `in:` et `out:`) et les [animations](animate)
 (`animate:`)
 - la directive dépréciée [`on:`](legacy-on)

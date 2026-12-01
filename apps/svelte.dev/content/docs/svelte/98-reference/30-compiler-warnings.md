@@ -975,13 +975,25 @@ Voir [le guide de migration](v5-migration-guide#Snippets-instead-of-slots) pour 
 This reference only captures the initial value of `%name%`. Did you mean to reference it inside a %type% instead?
 ```
 
-Ce warning est levé lorsque le compilateur détecte les choses suivantes :
+Ce warning est jeté lorsque le compilateur détecte les choses suivantes :
 - une variable réactive a été déclarée
 - ... puis réassignée plus tard...
 - ... et utilisée dans le même scope
 
-Ceci "casse le lien" de la déclaration de l'état original. Par exemple, si vous fournissez l'état à
-une fonction, celle-ci va perdre l'accès à l'état une fois que celui-ci sera réassigné :
+Ceci "casse le lien" de la déclaration de l'état original. Par exemple, la déclaration `double`
+ci-dessous n'est exécutée qu'avec la valeur initiale de `count` :
+
+```svelte
+<script>
+	let count = $state(0);
+	let double = count * 2;
+</script>
+```
+
+Pour les garder synchronisées, `double` devrait être `$derived(count * 2)`.
+
+Si vous passez un état à une fonction, la fonction perd l'accès à l'état une fois que celui-ci est
+réassigné :
 
 ```svelte
 <!--- file: Parent.svelte --->
