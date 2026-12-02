@@ -386,22 +386,58 @@ Les élément ayant l'attribut `contenteditable` acceptent les liaisons suivante
 ## Dimensions
 
 Tous les éléments visibles acceptent les liaisons suivantes en lecture seule, dont les valeurs sont
-mesurées avec `ResizeObserver` :
+mises à jour via un [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) :
 
 - [`clientWidth`](https://developer.mozilla.org/fr/docs/Web/API/Element/clientWidth)
 - [`clientHeight`](https://developer.mozilla.org/fr/docs/Web/API/Element/clientHeight)
 - [`offsetWidth`](https://developer.mozilla.org/fr/docs/Web/API/HTMLElement/offsetWidth)
 - [`offsetHeight`](https://developer.mozilla.org/fr/docs/Web/API/HTMLElement/offsetHeight)
-- [`contentRect`](https://developer.mozilla.org/fr/docs/Web/API/ResizeObserverEntry/contentRect)
-- [`contentBoxSize`](https://developer.mozilla.org/fr/docs/Web/API/ResizeObserverEntry/contentBoxSize)
-- [`borderBoxSize`](https://developer.mozilla.org/fr/docs/Web/API/ResizeObserverEntry/borderBoxSize)
-- [`devicePixelContentBoxSize`](https://developer.mozilla.org/fr/docs/Web/API/ResizeObserverEntry/devicePixelContentBoxSize)
 
+<!-- codeblock:start {"title":"ResizeObserver bindings"} -->
 ```svelte
+<!--- file: App.svelte --->
 <div bind:offsetWidth={width} bind:offsetHeight={height}>
 	<Chart {width} {height} />
 </div>
 ```
+<!-- codeblock:end -->
+
+Vous pouvez également lier les propriétés de
+[`ResizeObserverEntry`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry) :
+
+- [`contentRect`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentRect)
+— un `DOMRectReadOnly` décrivant le contenant, avec `width` et `height` en pixels CSS
+- [`contentBoxSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentBoxSize)
+— la taille du contenant en pixels CSS
+- [`borderBoxSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/borderBoxSize)
+— la taille du contenant en pixels CSS, en incluant les paddings et les bordures
+- [`devicePixelContentBoxSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/devicePixelContentBoxSize)
+— la taille du contenant en pixels réels (ceux de l'appareil), plutôt qu'en pixels CSS
+
+Les trois derniers sont des tableaux d'objets
+[`ResizeObserverSize`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize) (des
+tableaux, car les éléments peuvent être séparés en plusieurs colonnes). Chaque objet a une propriété
+`inlineSize` et `blockSize`, qui suivent le mode d'écriture de l'élément : en mode d'écriture
+horizontal ils correspond à la largeur et la hauteur, respectivement ; en mode d'écriture vertical
+ils correspondent à la hauteur et la largeur. Pour les éléments SVGs, ils décrivent la bounding box
+dans le système de coordonnées actuel — la taille de la content box et la taille de la border box
+sont identiques.
+
+Ces liaisons sont en lecture seule et vaudront `undefined` jusqu'à la première notification, vous
+devriez donc utilisez la syntaxe d'optional chaining pour lire leur valeur :
+
+<!-- codeblock:start {"title":"ResizeObserver bindings"} -->
+```svelte
+<!--- file: App.svelte --->
+<script>
+	/** @type {ResizeObserverSize[] | undefined} */
+	let size = $state();
+</script>
+
+<div bind:contentBoxSize={size}>Redimensionner la fenêtre pour mettre à jour la taille de l'élément.</div>
+<p>inline: {size?.[0].inlineSize}px; block: {size?.[0].blockSize}px</p>
+```
+<!-- codeblock:end -->
 
 > [!NOTE] Les éléments `display: inline` n'ont pas de largeur ou de hauteur (sauf pour les éléments
 > avec des dimensions "intrinsèques", comme `<img>` et `<canvas>`), et ne peuvent pas être observés

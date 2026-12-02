@@ -31,13 +31,28 @@ développement :
 </svelte:element>
 ```
 
-Svelte fait tout son possible d'inférer le namespace adéquat en fonction de ce qui entoure
-l'élément, mais ce n'est pas toujours possible. Vous pouvez le rendre explicite en lui ajoutant
+Svelte infère le namespace adéquat en fonction de ce qui entoure
+l'élément, et non en fonction de la valeur de `this` (sauf pour `'svg'` lui-même). Si un élément SVG
+n'est pas à l'intérieur d'un élément `<svg>` normal ou d'un autre élément ayant un namespace SVG
+connu, vous devez préciser le namespace avec un attribut `xmlns` :
 l'attribut `xmlns` :
 
 ```svelte
 <svelte:element this={tag} xmlns="http://www.w3.org/2000/svg" />
 ```
 
+Ceci s'applique également pour les enfants SVG d'un `<svelte:element>` dont la valeur de `this` est
+`'svg'`. Définissez `xmlns` sur le parent afin que ses enfants héritent du namespace SVG :
+
+```svelte
+<svelte:element this={tag} xmlns="http://www.w3.org/2000/svg">
+	<svelte:element this={childTag} />
+</svelte:element>
+```
+
+Sans le namespace adéquat, les éléments SVG peuvent apparaître après le rendu serveur, mais
+disparaître lorsque recréés sur le client.
+
 `this` doit être un nom d'élément DOM valide, des valeurs comme `#text` ou `svelte:head` ne
 fonctionneront pas.
+

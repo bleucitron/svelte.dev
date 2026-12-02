@@ -430,6 +430,15 @@ déclencher le re-rendu du contenu.
 </svelte:boundary>
 ```
 
+### svelte_element_invalid_namespace
+
+```
+`<svelte:element this={'%tag%'}>` will be created without the SVG namespace. Add an `xmlns="http://www.w3.org/2000/svg"` attribute to this element or an ancestor `<svelte:element>`
+```
+
+Voir la section [`<svelte:element>`](/docs/svelte/svelte-element) pour plus d'informations sur les
+namespaces.
+
 ### transition_slide_display
 
 ```

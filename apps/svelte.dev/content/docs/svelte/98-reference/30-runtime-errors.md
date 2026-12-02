@@ -253,6 +253,21 @@ que le travail asynchrone soit terminé.
 Failed to hydrate the application
 ```
 
+### invalid_bundler_config
+
+```
+Svelte's DOM operations have not been initialized. This can happen if a bundler incorrectly removes side-effect-only imports. Check the `sideEffects` setting in your package.json
+```
+
+Svelte se base sur des imports "side-effect-only" pour initialiser ses opérations DOM et activer des
+fonctionnalités à l'exécution. Si une librairie empaquète Svelte dans sa distribution et marque ces
+fichiers en tant que libre de tout effet de bord (par exemple, avec `"sideEffects": false` ou
+`"sideEffects": ["**/*.css"]`), le bundler de l'application finale pourra supprimer ces imports.
+
+Si vous maintenez la librairie, préférez laisser `svelte` en tant que librairie externe plutôt que
+de l'empaqueter. Si vous utilisez une librairie qui empaquète Svelte, demandez aux personnes
+maintenant cette librairie de corriger la configuration de packaging.
+
 ### invalid_snippet
 
 ```
