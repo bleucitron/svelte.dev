@@ -274,12 +274,6 @@ Si vous maintenez la librairie, préférez laisser `svelte` en tant que librairi
 de l'empaqueter. Si vous utilisez une librairie qui empaquète Svelte, demandez aux personnes
 maintenant cette librairie de corriger la configuration de packaging.
 
-### invalid_snippet
-
-```
-Could not `{@render}` snippet due to the expression being `null` or `undefined`. Consider using optional chaining `{@render snippet?.()}`
-```
-
 ### invalid_snippet_in_custom_renderer
 
 ```
@@ -555,10 +549,22 @@ Ici, `List.svelte` utilise `{@render children(item)}`, ce qui signifie qu'elle a
 `Parent.svelte` pour utiliser des snippets. Mais en réalité `Parent.svelte` utilise la directive
 `let:`, qui est dépréciée. Cette combinaison d'APIs est incompatible, d'où l'erreur.
 
+### invalid_snippet
+
+```
+Could not `{@render}` a non-snippet value
+```
+
 ### invalid_snippet_arguments
 
 ```
 A snippet function was passed invalid arguments. Snippets should only be instantiated via `{@render ...}`
+```
+
+### invalid_snippet_nullish
+
+```
+Could not `{@render}` snippet due to the expression being `null` or `undefined`. Consider using optional chaining `{@render snippet?.()}`
 ```
 
 ### invariant_violation

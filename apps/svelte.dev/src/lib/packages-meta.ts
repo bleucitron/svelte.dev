@@ -132,7 +132,7 @@ const FEATURED: {
 			{ name: 'amplify-adapter', description: 'Compile votre application pour AWS Amplify' },
 			{
 				name: 'svelte-kit-sst',
-				description: 'Compile votre application pour AWS Lambda et AWS Lamda@Edge'
+				description: 'Compile votre application pour AWS Lambda et AWS Lambda@Edge'
 			}
 		]
 	},

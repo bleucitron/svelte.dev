@@ -932,6 +932,28 @@ pouvez pas avoir une prop distincte qui porte ce nom.
 
 Certains changements bloquants concernent uniquement les composants en mode runes.
 
+### Les state sont proxifiés [!VO]State is proxied
+
+Les objets et les tableaux déclarés avec `$state` sont des
+[proxies](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Proxy)
+profondément réactifs, et non les objets bruts que vous fournissez. Les APIs tierces — et certaines
+méthodes natives de JavaScript comme `structuredClone` — peuvent ne pas accepter de proxy et jeter
+des erreurs ou se comporter de manière inattendue lorsqu'on leur en fournit un.
+
+Si vous avez besoin d'une copie brute et statique de votre state afin de la fournir à une telle API,
+utilisez [`$state.snapshot`]($state#$state.snapshot) :
+
+```js
+let user = $state({ name: 'Ada' });
+
+// échoue, car `user` est un proxy plutôt qu'un objet brut
+structuredClone(user);
+
+// fonctionne — snapshot renvoie un objet brut
+structuredClone($state.snapshot(user));
+```
+
+
 ### Les liaisons à des exports de composant sont interdites [!VO]Bindings to component exports are not allowed
 
 Les exports provenant de composants en mode runes ne peuvent pas être impliquées directement dans
@@ -1149,6 +1171,44 @@ son contenu est mis à jour.
 
 Les deux fonctions ne sont plus autorisées en mode runes — utilisez `$effect.pre(...)` et
 `$effect(...)` à la place.
+
+### Les déclarations `$:` peuvent voir les valeurs liées avant `onMount` [!VO]`$:` statements can see bound values before `onMount`
+
+Avec Svelte 4, si un composant enfant définit une prop liée lors de l'initialisation (par exemple au
+travers d'une valeur par défaut comme `export let foo = true`), les déclarations `$:` du parent ne
+peuvent voir cette valeur qu'après l'exécution de `onMount`. Avec Svelte 5, elles la voient avant
+`onMount` :
+
+```svelte
+<!--- file: App.svelte --->
+<script>
+	import { onMount } from 'svelte';
+	import Child from './Child.svelte';
+
+	let foo;
+
+	onMount(() => {
+		foo = false;
+	});
+
+	$: if (foo) {
+		// est exécutée avec Svelte 5, mais pas avec Svelte 4
+		console.log('foo vaut true');
+	}
+</script>
+
+<Child bind:foo />
+```
+
+```svelte
+<!--- file: Child.svelte --->
+<script>
+	export let foo = true;
+</script>
+```
+
+Si le parent doit devait décider de la valeur initiale, initialisez-la là où elle est déclarée (`let
+foo = false`) plutôt que dans `onMount`.
 
 ### Changement du comportement de `contenteditable` [!VO]`contenteditable` behavior change
 

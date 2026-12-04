@@ -348,8 +348,10 @@ namespace AST {
 		declaration: VariableDeclaration;
 	}
 
-	/** Une balise `{@debug ...}` */
-	/** A `{@debug ...}` tag */
+	/**
+	 * Une balise `{@debug ...}` */
+	 * @deprecated Utilisez plutôt `$inspect(...)`.
+	 */
 	export interface DebugTag extends BaseNode {
 		type: 'DebugTag';
 		identifiers: Identifier[];

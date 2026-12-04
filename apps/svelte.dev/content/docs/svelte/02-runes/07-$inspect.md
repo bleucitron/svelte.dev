@@ -73,3 +73,22 @@ affichées dans la console.
 ```
 
 `$inspect.trace` prend un argument optionnel qui peut être utilisé comme label.
+
+## Dans les templates [!VO]In templates
+
+Vous pouvez également utiliser `$inspect(...)` dans une expression de template dédiée. Cela permet
+d'inspecter des valeurs qui ne sont disponibles que dans un bloc :
+
+<!-- codeblock:start {"title":"$inspect in templates"} -->
+```svelte
+<!--- file: App.svelte --->
+<script>
+	let users = $state([{ firstname: 'Ada', lastname: 'Lovelace' }]);
+</script>
+
+{#each users as user}
+	{$inspect(user)}
+	<h1>Bonjour {user.firstname} !</h1>
+{/each}
+```
+<!-- codeblock:end -->
