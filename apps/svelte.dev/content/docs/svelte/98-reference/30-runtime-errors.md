@@ -127,6 +127,12 @@ ne peuvent pas, par exemple, être créés au sein d'un gestionnaire d'évèneme
 expression `await` (à moins que le `await` ne se produise directement au sein de la balise
 `<script>` d'un composant, et non au sein d'une fonction asynchrone).
 
+Le code à la racine d'un module `.svelte.js` ou d'un bloc `<script module>` n'est exécuté qu'une
+seule fois, lorsque le module est importé pour la première fois, plutôt que lorsqu'un composant est
+en train d'être initialisé, ce qui implique que `$effect`, `$effect.pre` et `$inspect` ne peuvent
+pas non plus y être utilisés. Déplacez plutôt ce code dans une fonction, et appelez cette fonction
+depuis la racine du bloc `<script>` d'un composant.
+
 Dans de très rares cas, il est approprié d'utiliser [`$effect.root`]($effect#$effect.root) afin de
 créer des effets en dehors du cycle de vie normal d'un composant.
 

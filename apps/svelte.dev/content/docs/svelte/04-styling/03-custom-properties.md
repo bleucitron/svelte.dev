@@ -17,6 +17,32 @@ composants :
 />
 ```
 
+> [!NOTE] Les propriétés personnalisées doivent être précisées individuellement — vous ne pouvez pas
+> les passer via des [attributs étalés](basic-markup#Spread-attributes).
+
+Au sein du composant, nous pouvons lire ces propriétés personnalisées (et fournir des valeurs par
+défaut) en utilisant
+[`var(...)`](https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties) :
+
+```svelte
+<style>
+	.track {
+		background: var(--track-color, #aaa);
+	}
+
+	.thumb {
+		background: var(--thumb-color, blue);
+	}
+</style>
+```
+
+Vous n'avez pas _besoin_ de préciser les valeurs directement sur le composant ; tant que les
+propriétés personnalisées sont sur un élément parent, le composant peut les utiliser. Il est courant
+de définir des propriétés personnalisées sur l'élément `:root` dans une feuille de styles globale
+afin qu'elles s'appliquent à toute votre application.
+
+## Comment cela fonctionne [!VO]How it works
+
 Le code ci-dessus est en substance l'équivalent de ceci :
 
 ```svelte
@@ -40,27 +66,6 @@ Pour un élément SVG, le compilateur utilisera plutôt un `<g>` :
 	/>
 </g>
 ```
-
-Au sein du composant, nous pouvons lire ces propriétés personnalisées (et fournir des valeurs par
-défaut) en utilisant
-[`var(...)`](https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties) :
-
-```svelte
-<style>
-	.track {
-		background: var(--track-color, #aaa);
-	}
-
-	.thumb {
-		background: var(--thumb-color, blue);
-	}
-</style>
-```
-
-Vous n'avez pas _besoin_ de préciser les valeurs directement sur le composant ; tant que les
-propriétés personnalisées sont sur un élément parent, le composant peut les utiliser. Il est courant
-de définir des propriétés personnalisées sur l'élément `:root` dans une feuille de styles globale
-afin qu'elles s'appliquent à toute votre application.
 
 > [!NOTE] Même si l'élément supplémentaire n'aura pas d'influence sur votre layout, il va tout de
 > même affecter tout sélecteur CSS qui (par exemple) utiliserait le combinateur `>` pour cibler un

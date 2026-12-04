@@ -70,6 +70,13 @@ Parmi `onMount`, `beforeUpdate`, `afterUpdate` et `onDestroy`, c'est la seule de
 </script>
 ```
 
+Lorsqu'un composant en remplace un autre, par exemple dans un bloc [`{#key}`](key) ou lorsque la
+valeur de `Thing` de `<Thing />` change, le nouveau composant est créé avant que l'ancien ne soit
+détruit. Le `<script>` du nouveau composant est donc exécuté avant les callbacks `onDestroy` de
+l'ancien composant. Ces callbacks sont exécutés avant les callbacks `onMount` du nouveau composant,
+à moins que l'ancien composant ne joue une [transition](transition) de sortie, auquel cas ils seront
+joués lorsque la transition se termine.
+
 ## `tick`
 
 Même s'il n'y a pas de méthode "après mise à jour", vous pouvez tout de même utiliser `tick` pour

@@ -81,6 +81,11 @@ Lorsque le nom de l'attribut correspond au nom de sa valeur (`name={name}`), l'�
 -->
 ```
 
+Les éléments de formulaire (`<input>`, `<textarea>`, et depuis la version 5.57.0 `<select>`)
+acceptent les attributs `defaultValue` et `defaultChecked` (pour les checkbox et les buttons radio)
+— ces attributs déterminent ce qu'il se passe lorsque le formulaire est
+[réinitialisé](/playground/untitled#H4sIAAAAAAAAE22PwWrDMAyGXyX8Z7PcQxIoe4Medpl3cByFhTlysOStofTdi9sEethJ4pf08ekKdguhwUiTy0E_XMhUOR6rPXj_Jv9DIwymOZCg-bxCt7WclADmAJzW9U1-KWjJBif0X-4jK7EKGrRTTEtv2Wo785q1KvudRRZKpbU4FB5OnYXjyNsSs1hU9etl8eksfFEd4sXiYEkexKd5eIHt_xyAIatGPgiJhNSiP5fa1s9hb7mtH7IwULooGk2Zbl8G6ubwN_OIZnJByMDJxv45N_BZNC5n4pESpX3ndgeZS_rqcgEAAA)
+
 ## Props de composant [!VO]Component props
 
 Par convention, les valeurs passées aux composants sont appelées _propriétés_, ou _props_, plutôt
@@ -136,7 +141,7 @@ parcourir le document immédiatement, plutôt que d'attendre de savoir si le ges
 exécute `event.preventDefault()`.
 
 Dans les rares cas où vous auriez besoin d'empêcher le comportement par défaut de ces évènements,
-vous devriez plutôt utiliser [`on`](svelte-events#on) (par exemple dans une action).
+vous devriez plutôt utiliser [`on`](svelte-events#on) (par exemple dans un [attachement](@attach)).
 
 ### Délégation d'évènement [!VO]Event delegation
 

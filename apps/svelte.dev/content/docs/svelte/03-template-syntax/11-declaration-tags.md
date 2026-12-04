@@ -76,3 +76,7 @@ frères, ainsi que les enfants de ces frères) :
 {hello} <!-- 'bonjour' -->
 ```
 <!-- codeblock:end -->
+
+> [!NOTE] Puisque les balises de déclaration sont exécutées avant que le reste du bloc ne soit
+> rendu, vous pouvez les positionner après les expressions qui les utilisent (même si vous ne
+> devriez probablement pas, pour des raisons de lisiblité).

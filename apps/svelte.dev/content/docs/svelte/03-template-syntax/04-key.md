@@ -26,3 +26,13 @@ C'est également utile si vous souhaitez déclencher une transition à chaque fo
 	<div transition:fade>{value}</div>
 {/key}
 ```
+
+Vous pouvez suivre plusieurs valeurs via un tableau — ce composant sera recréé lorsque n'importe
+laquelle valeur parmi `a`, `b`, ou `c` change, car ils vont provoquer le re-calcul du tableau
+lui-même :
+
+```svelte
+{#key [a, b, c]}
+	<Component />
+{/key}
+```

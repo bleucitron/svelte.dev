@@ -183,53 +183,6 @@ pertinent de le garder accessible. Il devrait pointer vers votre point d'entrée
 }
 ```
 
-### sideEffects
-
-Le champ `sideEffects` du fichier `package.json` est utilisé par les bundlers pour déterminer si un
-module peut contenir du code ayant des effets de bord. Un module est considéré comme ayant des
-effets de bord s'il fait des changements observables depuis des scripts extérieurs à ce module
-lorsqu'il est importé. Par exemple, des effets de bord peuvent être la modification de variables
-globales ou de prototypes d'objets standard de JavaScript. Puisqu'un effet de bord peut
-potentiellement affecter le comportement d'autres parties de l'application, ces fichiers/modules
-seront inclus dans le bundle final que leurs exports soient utilisés ou non dans l'application. Il
-s'agit d'une bonne pratique pour éviter les effets de bord dans votre code.
-
-Définir le champ `sideEffects` dans votre `package.json` peut aider le bundler à être plus agressif
-dans l'élimination d'exports non utilisés qui ne seraient donc pas intégrés à votre bundle final, un
-processus appelé "tree-shaking". Ceci produit des bundles plus petits et plus efficaces. Les
-bundlers choisissent de gérer les effets de bord pointés par `sideEffects` de différentes manières.
-Bien que cela ne soit pas requis par Vite, nous recommandons que les librairies déclarent que tous
-les fichiers CSS ont des effets de bord afin que votre librairie soit [compatible avec
-webpack](https://webpack.js.org/guides/tree-shaking/#mark-the-file-as-side-effect-free). Voici la
-configuration qui est définie lors de la mise en place de nouveaux projets :
-
-```json
-/// file: package.json
-{
-	"sideEffects": ["**/*.css"]
-}
-```
-
-> [!NOTE] Si les scripts de votre librairie ont des effets de bord, assurez-vous de mettre à jour le
-> champ `sideEffects`. Tous les scripts sont marqués comme n'ayant pas d'effets de bord par défaut
-> dans un projet nouvellement créé. Si un fichier avec des effets de bord est marqué à tort comme
-> n'ayant pas d'effet de bord, cela peut rendre inutilisables certaines fonctionnalités.
-
-Si votre paquet possède des fichiers ayant des effets de bord, vous pouvez les préciser dans un
-tableau :
-
-```json
-/// file: package.json
-{
-	"sideEffects": [
-		"**/*.css",
-		"./dist/sideEffectfulFile.js"
-	]
-}
-```
-
-Ceci va considérer comme ayant des effets de bord uniquement les fichiers déclarés dans ce champ.
-
 ## TypeScript
 
 Vous devriez fournir les définitions de type de votre librairie même si vous n'utilisez pas

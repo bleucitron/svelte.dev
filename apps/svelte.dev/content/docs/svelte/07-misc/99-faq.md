@@ -77,8 +77,17 @@ Note : le `@component` est nécessaire dans le commentaire HTML qui décrit votr
 
 ## Est-ce que Svelte passe à l'échelle ? [!VO]Does Svelte scale?
 
-Nous prévoyons d'écrire un article de blog sur le sujet, mais en attendant, vous pouvez aller vous
-informer sur cette [issue](https://github.com/sveltejs/svelte/issues/2546).
+Oui. Svelte compile chaque composant vers du code JavaScript qui utilise un environnement
+d'exécution partagé par tous les composants, afin que le JavaScript de votre application soit
+composé de cet environnement plus du code compilé de chaque composant. L'environnement de Svelte 5
+est plus lourd que celui de Svelte 4, mais il compile des composants plus légers, donc ajouter plus
+de composants coûte moins qu'avant.
+
+[SvelteKit](/docs/kit) [ne charge que le code nécessaire pour la page
+actuelle](/docs/kit/performance), ce qui fait que ce qui est téléchargé par le navigateur lors d'une
+visite dépend de la page visitée plutôt que de la taille totale de votre application. Pour voir ce
+qui se retrouve dans votre code compilé, utilisez un visualisateur de bundle comme
+[rollup-plugin-visualizer](https://www.npmjs.com/package/rollup-plugin-visualizer).
 
 ## Y a t'il une librairie de composants ? [!VO]Is there a UI component library?
 
