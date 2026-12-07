@@ -10,17 +10,18 @@ pour fonctionner, basé sur les APIs navigateur utilisées par le code interne d
 
 | Navigateur       | Version minimale |
 | ---------------- | ---------------- |
-| Chrome/Edge      | 87               |
-| Firefox          | 83               |
-| Safari           | 14               |
-| Opera            | 73               |
-| Opera (Android)  | 62               |
-| Samsung Internet | 14.0             |
-| Android WebView  | 87               |
-| Internet Explorer| non supporté     |
+| Chrome/Edge | 96 |
+| Firefox | 95 |
+| Firefox (Android) | 94 |
+| Safari | 15.2 |
+| Opera | 82 |
+| Opera (Android) | 67 |
+| Samsung Internet | 17.0 |
+| Android WebView | 96 |
+| Internet Explorer | not supported |
 
 > [!NOTE] Cela correspond à une cible <a
-> href="https://web-platform-dx.github.io/baseline/">Baseline</a> de 2020.
+> href="https://web-platform-dx.github.io/baseline/">Baseline</a> de 2021.
 
 Ce tableau ne concerne que Svelte en lui-même. Il ne prend pas en compte [SvelteKit](/docs/kit),
 d'autres librairies Svelte, ou votre propre code.
@@ -34,7 +35,7 @@ vous utilisez ces fonctionnalités spécifiques dans votre code.
 <!-- generated in ../../../../../packages/svelte/scripts/generate-browser-support.ts. do not edit -->
 
 | Feature | Chrome/Edge | Firefox | Safari |
-| --- | ---: | ---: | ---: |
-| [`$state.snapshot`](/docs/svelte/$state#$state.snapshot) | 98 | 94 | 15.4 |
-| [`bind:devicePixelContentBoxSize`](/docs/svelte/bind#Dimensions) | <span style="color: var(--sk-fg-4)">—</span> | 93 | non supporté |
-| [`flip` from `svelte/animate`](/docs/svelte/svelte-animate#flip) | <span style="color: var(--sk-fg-4)">—</span> | 126 | <span style="color: var(--sk-fg-4)">—</span> |
+| - | - | - | - |
+| [`$state.snapshot`](/docs/svelte/$state#$state.snapshot) | 98 | <span style="color: var(--sk-fg-4)">—</span> | 15.4 |
+| [`bind:devicePixelContentBoxSize`](/docs/svelte/bind#Dimensions) | <span style="color: var(--sk-fg-4)">—</span> | <span style="color: var(--sk-fg-4)">—</span> | non supporté |
+| [`flip` depuis `svelte/animate`](/docs/svelte/svelte-animate#flip) | <span style="color: var(--sk-fg-4)">—</span> | 126 | <span style="color: var(--sk-fg-4)">—</span> |

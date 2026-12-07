@@ -92,6 +92,33 @@ ré-exécution de l'effet :
 ```
 <!-- codeblock:end -->
 
+Lorsque la fonction de nettoyage est exécutée, le changement d'état qui a causé la ré-exécution de
+l'effet est momentanément annulé, afin que sa valeur reste consistente entre l'effet et son
+nettoyage. Pour voir tout de même accéder à la valeur la plus récente, utilisez `$state.eager` :
+
+<!-- codeblock:start {"title":"Reverted state changes in teardown functions"} -->
+```svelte
+<!--- file: App.svelte --->
+<script>
+	let count = $state(1);
+
+	$effect(() => {
+		console.log('value in effect:', count);
+
+		return () => {
+			// changer `count` de 1 à 2 provoque la ré-exécution de l'effet,
+			// main, ici `count` vaut toujours `1`
+			console.log('value in teardown:', count);
+			// pour accéder à la valeur la plus récente, utiliser $state.eager
+			console.log('latest value:', $state.eager(count));
+		};
+	});
+</script>
+
+<button onclick={() => count += 1}>{count}</button>
+```
+<!-- codeblock:end -->
+
 Les fonctions de nettoyage sont aussi nettoyées lorsque l'effet est détruit, ce qui se produit
 lorsque le parent est détruit (par exemple, si le composant est démonté), ou si un effet parent est
 ré-exécuté.
