@@ -99,8 +99,8 @@ Crée un store `Readable` (de lecture) qui permet la lecture de sa valeur via ab
 
 ```dts
 function readable<T>(
-	value?: T | undefined,
-	start?: StartStopNotifier<T> | undefined
+	value?: T,
+	start?: StartStopNotifier<T>
 ): Readable<T>;
 ```
 
@@ -154,8 +154,8 @@ abonnement.
 
 ```dts
 function writable<T>(
-	value?: T | undefined,
-	start?: StartStopNotifier<T> | undefined
+	value?: T,
+	start?: StartStopNotifier<T>
 ): Writable<T>;
 ```
 

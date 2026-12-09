@@ -39,12 +39,8 @@ export default defineConfig({
 		sveltekit({
 			adapter: adapter({
 				// Voir plus bas pour une explication de ces options
-				config: undefined,
-				platformProxy: {
-					configPath: undefined,
-					environment: undefined,
-					persist: undefined
-				},
+				persistState: true,
+				remoteBindings: true,
 				worker: true
 			})
 		})
@@ -54,31 +50,29 @@ export default defineConfig({
 
 ## Options
 
-### config
+### persistState
 
-Chemin vers votre [fichier de configuration
-Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/). Si vous souhaitez
-utiliser un nom de fichier de configuration Wrangler autre que `wranglet.jsonc`, `wrangler.json`, ou
-`wrangler.toml`, vous pouvez le préciser avec cette option.
+Voir `persistState` dans la [documentation du plugin
+Vite](https://developers.cloudflare.com/workers/vite-plugin/reference/api/#interface-pluginconfig)
+de Cloudflare.
 
-### platformProxy
+### remoteBindings
 
-Les préférences pour les liaisons locales émulées `env`. Voir la [documentation d'API de Wrangler
-qui traite de
-`getPlatformProxy`](https://developers.cloudflare.com/workers/wrangler/api/#parameters-1) pour plus
-de détails.
+Voir `remoteBindings` dans la [documentation du plugin
+Vite](https://developers.cloudflare.com/workers/vite-plugin/reference/api/#interface-pluginconfig)
+de Cloudflare.
 
 ### worker
 
 Si oui ou compiler un Worker. Vaut par défaut `true`. Utilisez `false` si vous souhaitez uniquement
 déployer des assets statiques. Dans ce cas
-[`assets.not_found_handling`](https://developers.cloudflare.com/workers/static-assets/#routing-behavior)
+[`assets.notFoundHandling`](https://developers.cloudflare.com/workers/static-assets/#routing-behavior)
 vaudra `"404-page"`, si non déjà défini.
 
 ## Déploiement [!VO]Deployment
 
-Vous pouvez utiliser le CLI de Wrangler pour déployer votre application en lançant `npx wrangler
-deploy` ou en utilisant l'[intégration Git de
+Vous pouvez utiliser le CLI de Cloudflare pour déployer votre application en lançant `npx cf deploy`
+ou en utilisant l'[intégration Git de
 Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/) pour activer les builds et
 déploiements automatiques au push.
 
@@ -111,26 +105,27 @@ export async function POST() {
 > [!NOTE] Le module intégré de [`$app/env/*`](environment-variables) devrait être préféré pour les
 > variables d'environnement.
 
-Pour rendre ces types disponibles dans votre application, installez
-[`wrangler`](https://www.npmjs.com/package/wrangler) et lancez [`wrangler
-types`](https://developers.cloudflare.com/workers/languages/typescript/).
+Pour rendre ces types disponibles dans votre application, référez-vous à la [documentation sur les
+types générés](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/#generated-types) de
+Cloudflare.
 
 ### Tester en local [!VO]Testing locally
 
-Les valeurs spécifiques à Cloudflare sont émulées lors du développement et de la prévisualisation.
+Les valeurs spécifiques à Cloudflare sont émulées lors du développement.
 Les [liaisons](https://developers.cloudflare.com/workers/wrangler/configuration/#bindings) locales
 sont créées en fonction de votre [fichier de configuration
 Wrangler](https://developers.cloudflare.com/workers/wrangler/) et sont utilisées pour remplir `env`
-lors du développement et de la prévisualisation. Utilisez la configuration
-[`platformProxy`](#Options-platformProxy) de l'adaptateur pour changer vos préférences de liaison.
+lors du développement et de la prévisualisation.
+
+Après avoir compilé votre site, lancez `vite preview` pour tester le Worker compilé au sein de
+l'environnement d'exécution local de Cloudflare `workerd`.
 
 > [!NOTE] Les [Durable Objects](https://developers.cloudflare.com/durable-objects/) et les
 > [Workflows](https://developers.cloudflare.com/workflows/), qui nécessitent que votre worker
 > exporte des classes personnalisées, ne sont pas actuellement supportées.
 
-Pour tester le projet compilé, vous devriez utiliser la version 4 de
-[Wrangler](https://developers.cloudflare.com/workers/wrangler/). Une fois que vous avez compilé
-votre site, lancez `wrangler dev`.
+> [!LEGACY] Si vous utilisiez précédemment `wrangler dev`, vous devriez jeter un oeil au [guide de
+> migration](https://developers.cloudflare.com/workers/vite-plugin/reference/migrating-from-wrangler-dev/).
 
 ## En-têtes et redirections [!VO]Headers and redirects
 
@@ -173,6 +168,27 @@ quel](https://developers.cloudflare.com/workers/vite-plugin/reference/non-javasc
 Ajoutez `?raw` à l'import pour obtenir le contenu du fichier en tant que chaîne de caractères, ou
 `?url` pour obtenir une URL pouvant être passée à [`read`]($app-server#read).
 
+## Migrer depuis Wrangler [!VO]Migrating from Workers Sites
+
+Le [CLI Cloudflare](https://developers.cloudflare.com/cf/) et son fichier `cloudflare.config.ts`
+remplace Wrangler et `wrangler.jsonc`. Voir le [guide de migration
+`cf`](https://developers.cloudflare.com/cf/wrangler/) de Cloudflare pour plus d'instructions.
+
+## Migrer depuis les Cloudflare Pages [!VO]Migrating from Cloudflare Pages
+
+Pour migrer vers les Cloudflare Workers :
+
+1. Supprimez`pages_build_output_dir` de votre configuration Wrangler (si elle existe).
+2. Supprimez l'option `routes` de l'adapatateur et tout fichier `_routes.json`.
+3. Remplacez `wrangler pages dev` par `vite preview`, et remplacez `wrangler pages deploy` par `cf
+   deploy`. Pour les déploiements automatisés, utilisez [Workers
+Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) plutôt que l'intégration Git de
+Pages.
+
+Référez-vous à la [matrice de compatibilité entre les Cloudflares Workers et
+les Cloudflare Pages](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/#compatibility-matrix)
+pour avoir une comparaison des fonctionnalités supportées.
+
 ## Migrer depuis Workers Sites [!VO]Migrating from Workers Sites
 
 Cloudflare ne recommande plus d'utiliser les [Workers
@@ -180,7 +196,7 @@ Sites](https://developers.cloudflare.com/workers/configuration/sites/configurati
 plutôt d'utiliser les [Workers Static
 Assets](https://developers.cloudflare.com/workers/static-assets/). Pour migrer, remplacez
 `@sveltejs/adapter-cloudflare-workers` par `@sveltejs/adapter-cloudflare` et supprimez tous les
-paramètres de configuration `main` et `site` de votre fichier de configuration Wrangler.
+paramètres de configuration `site` de votre fichier de configuration Cloudflare.
 
 ```js
 // @errors: 2307
@@ -215,19 +231,3 @@ export default defineConfig({
 	}---
 }
 ```
-
-## Migrer depuis les Cloudflare Pages [!VO]Migrating from Cloudflare Pages
-
-Pour migrer vers les Cloudflare Workers :
-To migrate to Cloudflare Workers:
-
-1. Supprimez `pages_build_output_dir` de votre configuration Wrangler.
-2. Supprimez l'option `routes` de votre adaptateur et tout fichier `_routes.json`.
-3. Remplacez `wrangler pages dev` et `wrangler pages deploy` par `wrangler dev` et `wrangler
-   deploy`. Pour les déploiements automatisés, utilisez [Workers
-Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) plutôt que l'intégration Git de
-Pages.
-
-Voir la [matric de compatibilité entre les Cloudflare Workers et les Cloudflare
-Pages](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/#compatibility-matrix)
-pour avoir une comparaison des fonctionnalités supportées.

@@ -35,7 +35,7 @@ Une union de tous les IDs de route de votre application — l'union de `PageRout
 <div class="ts-block">
 
 ```dts
-type RouteId = '/' | '/my-route' | '/my-other-route/[param]' | '/my-endpoint';
+type RouteId = '/' | '/my-route' | '/my-other-route/[param]' | '/(my-group)/my-grouped-route' | '/my-endpoint';
 ```
 
 </div>
@@ -51,7 +51,7 @@ contient à la fois un fichier `+page` et un fichier `+server`. Dans l'exemple c
 <div class="ts-block">
 
 ```dts
-type PageRouteId = '/' | '/my-route' | '/my-other-route/[param]';
+type PageRouteId = '/' | '/my-route' | '/my-other-route/[param]' | '/(my-group)/my-grouped-route';
 ```
 
 </div>
@@ -79,7 +79,7 @@ Une union de tous les chemins valides de votre application, relativement au chem
 <div class="ts-block">
 
 ```dts
-type Path = '' | 'my-route' | `my-other-route/${string}` & {};
+type Path = '' | 'my-route' | 'my-grouped-route' | `my-other-route/${string}` & {};
 ```
 
 </div>

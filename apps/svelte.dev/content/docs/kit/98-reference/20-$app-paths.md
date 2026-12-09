@@ -94,6 +94,8 @@ Disponible depuis la version 2.26
 
 Résout un chemin en le préfixant avec le chemin de base, s'il existe, ou avec un ID de route en
 remplissant les segments dynamiques avec des paramètres.
+Un argument commençant par `/` est résolu en tant qu'ID de route, et tout autre argument est résolu
+en tant que chemin.
 En mode "routing par hash", l'URL renvoyée commence par `#`.
 
 Lors du rendu côté serveur, le chemin de base est relatif et dépend de la page en train d'être

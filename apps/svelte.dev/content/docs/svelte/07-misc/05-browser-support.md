@@ -39,3 +39,19 @@ vous utilisez ces fonctionnalités spécifiques dans votre code.
 | [`$state.snapshot`](/docs/svelte/$state#$state.snapshot) | 98 | <span style="color: var(--sk-fg-4)">—</span> | 15.4 |
 | [`bind:devicePixelContentBoxSize`](/docs/svelte/bind#Dimensions) | <span style="color: var(--sk-fg-4)">—</span> | <span style="color: var(--sk-fg-4)">—</span> | non supporté |
 | [`flip` depuis `svelte/animate`](/docs/svelte/svelte-animate#flip) | <span style="color: var(--sk-fg-4)">—</span> | 126 | <span style="color: var(--sk-fg-4)">—</span> |
+
+## Support de navigateurs anciens [!VO]Supporting older browsers
+
+Bien que les navigateurs les plus anciens (comme ceux présents dans les télévisions connectées),
+vous pouvez en général y faire fonctionner votre application Svelte avec des polyfills et de la
+graisse de coude.
+
+Essayez d'ajouter [`@vitejs/plugin-legacy`](https://npmx.dev/package/@vitejs/plugin-legacy) à votre
+configuration Vite, permettant de remplacer par des polyfills les APIs DOM les plus récentes
+([`after`](https://developer.mozilla.org/fr/docs/Web/API/Element/after),
+[`append`](https://developer.mozilla.org/fr/docs/Web/API/Element/append),
+[`before`](https://developer.mozilla.org/fr/docs/Web/API/Element/before),
+[`prepend`](https://developer.mozilla.org/fr/docs/Web/API/Element/prepend),
+[`remove`](https://developer.mozilla.org/fr/docs/Web/API/Element/remove),
+[`replaceWith`](https://developer.mozilla.org/fr/docs/Web/API/Element/replaceWith)), et ajoutez
+`globalThis.customElements ??= undefined` avant d'importer vos composants Svelte.

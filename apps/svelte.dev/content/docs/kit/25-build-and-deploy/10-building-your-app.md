@@ -35,7 +35,8 @@ export function load() {
 ## Prévisualiser votre application [!VO]Preview your app
 
 Après la compilation, vous pouvez prévisualiser votre build de production localement avec `vite
-preview` (via `npm run preview`). Notez que cette commande va lancer l'application avec Node, et
-n'est donc pas une reproduction parfaite de votre application déployée — des ajustements spéficiques
-à votre adaptateur comme la [configuration de `platform`](adapters#Platform-specific-context) ne
-sont pas concernées par la prévisualisation.
+preview` (via `npm run preview`). Si votre adaptateur ne fournit pas sa propre implémentation de
+`vite preview`, cette commande va lancer l'application avec Node, et n'est donc pas une reproduction
+parfaite de votre application déployée. Par conséquent, des ajustements spéficiques à votre
+adaptateur comme la [configuration de `platform`](adapters#Platform-specific-context) peuvent ne pas
+s'appliquer.

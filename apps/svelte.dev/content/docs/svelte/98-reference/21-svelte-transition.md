@@ -30,13 +30,7 @@ Anime un filtre de flou (`blur`) en même temps que l'opacité d'un élement.
 ```dts
 function blur(
 	node: Element,
-	{
-		delay,
-		duration,
-		easing,
-		amount,
-		opacity
-	}?: BlurParams | undefined
+	{ delay, duration, easing, amount, opacity }?: BlurParams
 ): TransitionConfig;
 ```
 
@@ -98,12 +92,7 @@ function draw(
 	node: SVGElement & {
 		getTotalLength(): number;
 	},
-	{
-		delay,
-		speed,
-		duration,
-		easing
-	}?: DrawParams | undefined
+	{ delay, speed, duration, easing }?: DrawParams
 ): TransitionConfig;
 ```
 
@@ -121,7 +110,7 @@ courante vers 0 pour les transitions `out`.
 ```dts
 function fade(
 	node: Element,
-	{ delay, duration, easing }?: FadeParams | undefined
+	{ delay, duration, easing }?: FadeParams
 ): TransitionConfig;
 ```
 
@@ -140,14 +129,7 @@ valeurs fournies, passées en paramètres, vers les positions par défaut de l'�
 ```dts
 function fly(
 	node: Element,
-	{
-		delay,
-		duration,
-		easing,
-		x,
-		y,
-		opacity
-	}?: FlyParams | undefined
+	{ delay, duration, easing, x, y, opacity }?: FlyParams
 ): TransitionConfig;
 ```
 
@@ -166,13 +148,7 @@ animent depuis les valeurs courantes (par défaut) d'un élément vers les valeu
 ```dts
 function scale(
 	node: Element,
-	{
-		delay,
-		duration,
-		easing,
-		start,
-		opacity
-	}?: ScaleParams | undefined
+	{ delay, duration, easing, start, opacity }?: ScaleParams
 ): TransitionConfig;
 ```
 
@@ -189,12 +165,7 @@ Transitionne un élément en le faisant entrer ou sortir en glissant.
 ```dts
 function slide(
 	node: Element,
-	{
-		delay,
-		duration,
-		easing,
-		axis
-	}?: SlideParams | undefined
+	{ delay, duration, easing, axis }?: SlideParams
 ): TransitionConfig;
 ```
 
