@@ -6,9 +6,9 @@
     "ocavue"
   ],
   "homepage": "https://github.com/prosekit/prosekit#readme",
-  "version": "0.23.4",
-  "downloads": 15146,
-  "github_stars": 1203,
-  "updated": "2026-11-26T04:39:35.994Z",
+  "version": "0.23.7",
+  "downloads": 16853,
+  "github_stars": 1246,
+  "updated": "2026-12-12T17:26:03.981Z",
   "svelte_range": ">= 5.0.0"
 }

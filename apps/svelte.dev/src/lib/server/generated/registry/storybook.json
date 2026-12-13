@@ -5,7 +5,6 @@
   "authors": [
     "ndelangen",
     "tmeasday",
-    "ghengeveld",
     "kasperpeulen",
     "shilman",
     "jreinhold",
@@ -13,10 +12,10 @@
     "storybook-bot"
   ],
   "homepage": "https://storybook.js.org",
-  "version": "10.6.9",
-  "downloads": 35424612,
+  "version": "11.0.5",
+  "downloads": 42304601,
   "github_stars": 91196,
-  "updated": "2026-11-25T07:53:34.663Z",
+  "updated": "2026-12-11T10:44:51.687Z",
   "typescript": true,
   "runes": false,
   "last_rune_check_version": "8.6.12"
