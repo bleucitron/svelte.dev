@@ -12,8 +12,9 @@ est fournie dans les sections précédente.
 Le rendu côté client (CSR) est la génération du contenu de la page dans le navigateur web en
 utilisant JavaScript.
 
-Avec SvelteKit, le rendu côté client sera utilisé par défaut, mais vous pouvez désactiver JavaScript
-avec l'[option de page `csr = false`](page-options#csr).
+Avec SvelteKit, le rendu côté client sera utilisé par défaut après le chargement initial du
+document, mais vous pouvez désactiver JavaScript avec l'[option de page `csr =
+false`](page-options#csr).
 
 ## Edge
 
@@ -147,5 +148,5 @@ pense](https://kryogenix.org/code/browser/everyonehasjs.html)). Bien que certain
 recherche soient capables d'indexer du contenu dynamiquement généré sur le client, cela prend
 généralement plus de temps.
 
-Avec SvelteKit, les pages sont rendues sur le serveur par défaut. Vous pouvez désactiver le SSR avec
-l'[option de page `ssr`](page-options#ssr).
+Avec SvelteKit, la requête de la page initiale est rendue sur le serveur par défaut. Vous pouvez
+désactiver le SSR avec l'[option de page `ssr`](page-options#ssr).

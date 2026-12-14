@@ -28,6 +28,10 @@ import { defineAddon, defineAddonOptions } from 'sv';
 export default defineAddon({
 	id: 'addon-name',
 
+	// optionnel, affiché dans les prompts et outillages qui listent les add-ons (vaut par défaut
+	// l'`id` en casse de titre)
+	name: 'Nom stylé pour l\'add-on',
+
 	shortDescription: 'une meilleure description de ce que fait votre add-on ;)',
 
 	options: defineAddonOptions()
@@ -235,6 +239,16 @@ Votre add-on doit avoir `sv` comme dépendance-paire. Les `dependencies` déclar
 	"keywords": ["sv-add", "svelte", "sveltekit"]
 }
 ```
+
+### Être référencé dans le CLI [!VO]Get listed in the CLI
+
+`sv add` et `sv create` permettre de choisir des add-ons communautaires depuis une liste
+pré-définie, triée par nombre de téléchargements hebdomadaires. Votre add-on est listé lorsqu'il
+possède le mot-clé `sv-add`, n'est pas déprécié, et `sv` comme dépendance paire avec une version
+majeure minimale correspondant à celle du `sv` de l'utilisateur ou utilisatrice (`^0.13.0 || ^1.0.0`
+compte comme `0`). Le CLI récupère la liste depuis npm au moment de l'exécution, ce qui implique
+qu'un nouvel add-on peut apparaître à partir du moment où l'index de recherche de npm l'inclut, sans
+avoir besoin d'attendre une nouvelle mise à jour de `sv`.
 
 ### Noms de paquets [!VO]packages names
 

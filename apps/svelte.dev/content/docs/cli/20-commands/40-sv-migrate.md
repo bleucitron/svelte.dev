@@ -39,11 +39,12 @@ attendez pas à ce que votre projet fonctionne immédiatement après avoir lanc�
 plupart des projets ont besoin que toutes les tâches pertinentes soient appliquées avant que la
 migration soit complète.
 
-Après la réussite d'une migration basée sur les tâches, `sv` formatte les changements en utilisant
-le `format` ou `fmt` du projet lorsqu'ils existent, ou bien avec Prettier s'il est disponible. Puis
-il demande la permission d'installer les dépendances mises à jour. Certains changements laissent des
-commentaires `@migration-task` lorsque du travail manuel est nécessaire ; cherchez ce marqueur dans
-votre projet avant de considérer que la migration a réussi.
+Après la réussite d'une migration basée sur les tâches, `sv` demande la permissison d'installer les
+mises à jour de dépendances et lance les scripts `format` ou `fmt` du repo (ou du monorepo)
+lorsqu'ils existent, ou bien avec Prettier s'il est disponible. Puis il demande la permission
+d'installer les dépendances mises à jour. Certains changements laissent des commentaires
+`@migration-task` lorsque du travail manuel est nécessaire ; cherchez ce marqueur dans votre projet
+avant de considérer que la migration a réussi.
 
 ## Migrations basées sur des tâches [!VO]Task-based migrations
 
@@ -79,6 +80,23 @@ nécessitent du travail manuel.
 Met à jour l'usage de `$app/stores` vers `$app/state` dans les fichiers `.svelte`. Voir le [guide de
 migration](/docs/kit/migrating-to-sveltekit-2#SvelteKit-2.12:-$app-stores-deprecated) pour plus de
 détails.
+
+### `const`
+
+Migre les balises legacy [`{@const ...}`](../svelte/@const vers des [balises de
+déclaration](../svelte/declaration-tags) dans les fichiers `.svelte`, transformant `{@const x = y}`
+en `{const x = $derived(y)}`.
+
+Les balises de déclaration sont uniquement disponibles en mode runes, ce qui implique que la
+migration laisse les composants en mode legacy inchangés. Un composant est migré s'il utilise des
+runes, s'il a activé explicitement les runes avec `<svelte:options runes />`, ou s'il est mis en
+mode runes avec l'option `compilerOptions.runes` de votre configuration. Lire cette option implique
+de charger votre configuration, assurez-vous donc d'avoir bien installé les dépendances de votre
+projet avant de lancer la migration. Si la configuration ne peut pas être chargée, seuls les
+composants utilisant les runes ou activant le mode runes explicitement seront migrés.
+
+Les balises de déclaration nécessitent Svelte 5.56, ce qui implique que la migration va mettre à
+jour `svelte` dans votre fichier `package.json` s'il référençait une version plus ancienne.
 
 ## Migrations legacy [!VO]Legacy migrations
 

@@ -572,8 +572,9 @@ n'en décide autrement.
 
 Pour rediriger les utilisateurs et utilisatrices, utilisez l'utilitaire `redirect` importé depuis
 `@sveltejs/kit` et associé à un status `3xx` pour préciser l'endroit vers lequel ils ou elles
-devraient être redirigé•e•s. Comme avec `error(...)`, exécuter `redirect(...)` va jeter une
-exception, permettant d'arrêter l'exécution depuis des fonctions utilitaires.
+devraient être redirigé•e•s. (Lors de la navigation côté client, le statut n'a aucun effet). Comme
+avec `error(...)`, exécuter `redirect(...)` va jeter une exception, permettant d'arrêter l'exécution
+depuis des fonctions utilitaires.
 
 ```js
 /// file: src/routes/user/+layout.server.js

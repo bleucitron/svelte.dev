@@ -18,6 +18,9 @@ npx sv add [add-ons]
 Vous pouvez sélectionner plusieurs options (séparées par des espaces) en piochant dans la [liste
 ci-dessous](#Official-add-ons), ou simplement utiliser le prompt interactif.
 
+Après chaque exécution réussie, `sv add` va lancer le script `format` ou `fmt` du repo (ou du
+monorepo) s'il existe.
+
 ## Options
 
 ### `-C`, `--cwd`
@@ -64,20 +67,20 @@ largement utilisées et haute facture, tandis que les autres intégrations sont 
 qu'[add-ons communautaires](#Community-add-ons). La page de chaque add-on décrit ce qu'il met en
 place et les options que chacun a disponibles.
 
-- [`ai-tools`](ai-tools)
-- [`better-auth`](better-auth)
-- [`devtools`](devtools)
-- [`drizzle`](drizzle)
-- [`enhanced-img`](enhanced-img)
-- [`eslint`](eslint)
-- [`mdsvex`](mdsvex)
-- [`paraglide`](paraglide)
-- [`playwright`](playwright)
-- [`prettier`](prettier)
-- [`storybook`](storybook)
-- [`sveltekit-adapter`](sveltekit-adapter)
-- [`tailwindcss`](tailwind)
-- [`vitest`](vitest)
+- [AI tools](ai-tools) (`ai-tools`)
+- [Better Auth](better-auth) (`better-auth`)
+- [DevTools](devtools) (`devtools`)
+- [Drizzle](drizzle) (`drizzle`)
+- [Enhanced images](enhanced-img) (`enhanced-img`)
+- [ESLint](eslint) (`eslint`)
+- [mdsvex](mdsvex) (`mdsvex`)
+- [Paraglide JS](paraglide) (`paraglide`)
+- [Playwright](playwright) (`playwright`)
+- [Prettier](prettier) (`prettier`)
+- [Storybook](storybook) (`storybook`)
+- [Adaptateur SvelteKit](sveltekit-adapter) (`sveltekit-adapter`)
+- [Tailwind CSS](tailwind) (`tailwindcss`)
+- [Vitest](vitest) (`vitest`)
 
 ## Add-ons communautaires [!VO]Community add-ons
 
