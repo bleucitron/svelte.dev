@@ -131,6 +131,10 @@ const FEATURED: {
 			{ name: '@deno/svelte-adapter', description: 'Compile votre application pour Deno Deploy' },
 			{ name: 'amplify-adapter', description: 'Compile votre application pour AWS Amplify' },
 			{
+				name: '@aws-amplifygen3/adapter-sveltekit',
+				description: 'Compile votre application pour AWS Amplify (adaptateur AWS officiel)'
+			},
+			{
 				name: 'svelte-kit-sst',
 				description: 'Compile votre application pour AWS Lambda et AWS Lambda@Edge'
 			}

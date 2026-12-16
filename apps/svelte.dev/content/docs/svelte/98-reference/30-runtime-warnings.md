@@ -176,10 +176,31 @@ détruit. Vous devriez créer le `$derived` en dehors de l'effet, ou dans un `$e
 %handler% should be a function. Did you mean to %suggestion%?
 ```
 
+### flush_sync_ignored
+
+```
+In Svelte 6, `flushSync` will be a no-op while updates are being processed. Its callback will still run, but pending updates will not be flushed by this call. Using the `experimental.async` flag opts into this behaviour today
+```
+
+Lorsque le mode asynchrone est activé, `flushSync` ne peut forcer de mise à jour pendant que :
+- les dérivés, les forks, les nettoyages sont évalués
+- les composants ou les branches sont construites
+- les effets de rendus sont en cours d'exécution (ceci inclut les mises à jour de templates,
+`$effect.pre`, et la méthode legacy `update` d'une action)
+
+Utiliser `flushSync` dans ces contextes pourrait interrompre des travaux à runtime non terminés, et
+est donc ignoré (même si, si vous passez un callback à `flushSync`, celui-ci est bien appelé).
+
+Les callbacks de `$effect` ordinaires et les périmètres `$effect.root` sont exemptés de cette
+restriction.
+
+Pour résoudre ce warning, déplacez l'appel à `flushSync` dans un gestionnaire d'évènement ou dans
+un autre morceau de code impératif.
+
 ### hydratable_missing_but_expected
 
 ```
-Expected to find a hydratable with key `%key%` during hydration, but did not.
+Expected to find a hydratable with key `%key%` during hydration, but did not
 ```
 
 Ceci peut se produire si vous rendez sur le client du contenu hydratable qui n'a pas été rendu sur

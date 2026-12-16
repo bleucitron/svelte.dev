@@ -59,7 +59,7 @@ La migration est divisée en les tâches suivantes :
 - `package-json` (prérequise) met à jour les versions de paquets pour SvelteKit 3.
 - `tsconfig` (prérequise) hérite du fichier généré `$app/tsconfig` au lieu de
 `.svelte-kit/tsconfig.json`.
-- `svelte-config` déplace la configuration supportée du fichier `svelte.config.*` vers
+- `svelte-config` (prérequise) déplace la configuration supportée du fichier `svelte.config.*` vers
 `vite.config.*` et met à jour les imports de l'ancienne configuration lorsque c'est possible.
 - `environment` remplace les modules d'environnement dépréciés par `$app/env` et crée les
 déclarations `src/env.js` ou `src/env.ts` lorsque nécessaire.

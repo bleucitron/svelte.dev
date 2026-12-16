@@ -149,12 +149,11 @@ count.set(1); // affiche '1'
 count.update((n) => n + 1); // affiche '2'
 ```
 
-Si une fonction est passée en deuxième argument, elle sera exécutée lorsque le nombre d'abonnés
-passe de zéro à un (mais pas de un à deux, etc.). Cette fonction a comme arguments une fonction
-`set` qui change la valeur du store, et une fonction `update` qui fonctionne comme la méthode
-`update` du store, prenant un callback en argument pour calculer la nouvelle valeur du store à
-partir de l'ancienne valeur. Cette fonction doit renvoyer une fonction `stop` qui sera appelée
-lorsque le nombre d'abonnés passe de un à zéro.
+Le deuxième argument optionnel est une fonction `start`. Elle est exécutée lorsque le premier abonné
+s'abonne, afin que vous puissiez l'utiliser pour démarrer un timer ou attacher un gestionnaire
+partagé uniquement lorsque le store est consommé. Elle reçoit les fonctions `set` et `update` du
+store. Si elle renvoie une fonction de nettoyage, cette fonction sera exécutée lors du désabonnement
+du dernier abonné. Le prochain nouvel abonné redémarrera alors le cycle.
 
 ```js
 /// file: store.js
@@ -165,7 +164,7 @@ const count = writable(0, () => {
 	return () => console.log('plus aucun abonné');
 });
 
-count.set(1); // rien ne se passe
+count.set(1); // met à jour la valeur sans notifier les abonnés
 
 const unsubscribe = count.subscribe((value) => {
 	console.log(value);

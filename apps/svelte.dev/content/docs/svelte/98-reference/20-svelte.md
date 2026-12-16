@@ -322,6 +322,8 @@ function createRawSnippet<Params extends unknown[]>(
 
 Force le traitement de manière synchrone de tout changement d'état en attente.
 Ne renvoie rien si aucun callback n'est fourni, renvoie le résultat de l'appel du callback sinon.
+Lors de certaines phases d'exécution protégées, le callback est exécuté sans interrompre des
+éventuels travaux en cours.
 
 <div class="ts-block">
 
@@ -733,7 +735,8 @@ avec TypeScript :
 interface Component<
 	Props extends Record<string, any> = {},
 	Exports extends Record<string, any> = {},
-	Bindings extends keyof Props | '' = string
+	// Deliberately not keyof Props because it could produce giant unions and then TS throws, see https://github.com/sveltejs/language-tools/pull/3267 for more info
+	Bindings extends PropertyKey = string
 > {/*…*/}
 ```
 
