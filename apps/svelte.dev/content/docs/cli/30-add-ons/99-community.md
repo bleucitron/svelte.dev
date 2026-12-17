@@ -106,6 +106,50 @@ export default defineAddon({
 });
 ```
 
+### Exécuter sur des projets nouveaux et existants [!VO]Running on new and existing projects
+
+Un add-on peut être exécuté dans différentes situations :
+
+- **`sv create`** l'applique dans un projet nouvellement mis en place.
+- **Le premier `sv add`** l'applique dans un projet existant, qui peut avoir ses propres
+dépendances, sa propre configuration et ses propres personnalisations. Vérifiez ce qui est présent
+avant de faire des modifications.
+- **Un `sv add` suivant** peut ré-appliquer un même add-on. Faites des changements faciles à
+reproduire, prévoyez la possibilité d'une mise à jour incrémentale lorsqu'approprié, ou arrêtez le
+processus si vous ne pouvez pas continuer sans risques.
+
+Utilisez `setup` et `unsupported(reason)` pour définir des pré-requis au niveau du projet, comme
+requérir SvelteKit. Dans `run`, inspectez les fichiers existants ou utilisez
+`dependencyVersion(packageName)` avant de mettre des modifications en queue. Si vous trouvez une
+configuration que vous ne pouvez pas modifier sans risques, exécutez `cancel(reason)` **avant** de
+mettre des modifications en queue :
+
+```js
+import fs from 'node:fs';
+import path from 'node:path';
+import { defineAddon } from 'sv';
+
+export default defineAddon({
+	id: 'my-tool',
+	options: {},
+	setup: ({ isKit, unsupported }) => {
+		if (!isKit) unsupported('Nécessite SvelteKit');
+	},
+	run: ({ cwd, cancel, sv }) => {
+		if (fs.existsSync(path.join(cwd, 'my-tool.config.js'))) {
+			return cancel('my-tool.config.js existe déjà ; configurez-le manuellement');
+		}
+
+		sv.file('my-tool.config.js', () => 'export default {};\n');
+	}
+});
+```
+
+Cet exemple s'arrête délibérement lors d'une seconde exécution plutôt que d'écraser une
+configuration que l'utilisateur ou utilisatrice pourrait avoir modifié. Pour les fichiers que vous
+_pouvez_ mettre à jour sans risques, préférez les transformations qui ne modifient pas les entrées
+existantes et ajoutez uniquement ce qu'il manque.
+
 ## Développement [!VO]Development
 
 Vous pouvez exécuter votre add-on localement avec le protocole `file:` :
