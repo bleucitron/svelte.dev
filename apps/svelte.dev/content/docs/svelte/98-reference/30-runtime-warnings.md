@@ -349,7 +349,7 @@ dans cet exemple, écrivez `<Parent bind:value />`).
 ### ownership_invalid_mutation
 
 ```
-Mutating unbound props (`%name%`, at %location%) is strongly discouraged. Consider using `bind:%prop%={...}` in %parent% (or using a callback) instead
+Mutating unbound props (`%prop%`, at %location%) is strongly discouraged. Consider using `bind:%prop%={...}` in %parent% (or using a callback) instead
 ```
 
 Considérez le code suivant :

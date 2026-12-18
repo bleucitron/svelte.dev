@@ -331,6 +331,20 @@ wrappers si nécessaire :
 <button onclick={once(preventDefault(handler))}>...</button>
 ```
 
+Pour `self`, comparez `event.target` avec `event.currentTarget`. Ce gestionnaire affiche les clics
+sur le bouton lui-même :
+
+```svelte
+<button onclick={(event) => {
+	if (event.target === event.currentTarget) {
+		console.log('clicked the button');
+	}
+}}>
+	Cliquez sur <span>ce</span> bouton
+</button>
+```
+
+
 Il y a trois modificateurs — `capture`, `passive` et `nonpassive` — qui ne peuvent pas être
 exprimés comme des fonctions wrapper, puisqu'ils doivent être appliqués lorsque le gestionnaire
 d'évènement est lié et non lorsqu'il est exécuté.
@@ -345,7 +359,22 @@ Changer l'option
 [`passive`](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener#am%C3%A9lioration_des_performances_de_d%C3%A9filement_avec_les_%C3%A9couteurs_passifs)
 d'un gestionnaire d'évènement n'est en revanche pas quelque chose à prendre à la légère. Si vous
 avez un cas d'usage — et ce n'est probablement pas le cas ! — il vous faudra utiliser une action
-pour ajouter le gestionnaire d'évènement vous-même.
+pour ajouter le gestionnaire d'évènement vous-même, en utilisant [`on`](svelte-events#on) (renvoyez
+la fonction de nettoyage depuis `on` afin que Svelte supprime le gestionnaire lorsque l'attachement
+est détruit) :
+
+```svelte
+<script>
+	import { on } from 'svelte/events';
+
+	/** @param {HTMLElement} node */
+	function listenForWheel(node) {
+		return on(node, 'wheel', (event) => console.log(event.deltaY), { passive: true });
+	}
+</script>
+
+<div {@attach listenForWheel}>Scroll here</div>
+```
 
 ### Gestionnaires multiples [!VO]Multiple event handlers
 
@@ -736,12 +765,11 @@ import App from './App.svelte'
 export default app;
 ```
 
-Si le composant en question n'est pas sous votre contrôle, vous pouvez utiliser l'option de
-compilateur `compatibility.componentApi` pour obternir une rétro-compatibilité automatique, ce qui
-implique que le code utilisant `new Component(...)` continuera de fonctionner sans ajustements
-(notez que ceci rajoute du code supplémentaire pour tous vos composants). Ceci va également ajouter
-les méthodes `$set` et `$on` pour toutes les instances de composants que vous obtiendrez via
-`bind:this`.
+Si vous dépendez d'une librairie qui utilise toujours `new Component(...)`, vérifiez s'il existe une
+version mise à jour. En tant que solution de contournement temporaire, vous pouvez définir l'option
+de compilation dépréciée `compatibility.componentApi` à `4` pour que le code continue de fonctionner
+sans ajustements. Ceci a un léger surcoût sur chaque composant et ajoute également les méthodes
+`$set` et `$on` à chaque composant que vous obtenez via `bind:this`.
 
 ```js
 /// svelte.config.js
@@ -1098,6 +1126,17 @@ Svelte 5 est plus strict au niveau de la structure HTML et lèvera une erreur de
 cas où le navigateur aurait besoin de réparer le DOM.
 
 ## Autres changements bloquants [!VO]Other breaking changes
+
+### Liaisons de composant legacy lors des nettoyages [!VO]Legacy component bindings during teardown
+
+En mode legacy, lorsqu'un parent utilise `bind:` pour lire le `export const` d'un enfant, la liaison
+peut être nettoyée avant que le callback `onDestroy` du parent ne soit exécuté. Dans [cet
+exemple](/playground/e7886cdc76d14523bec2b84ea5ace46f?version=5.60.2), le callback lit `null` avec
+Svelte 5 et la valeur exportée avec Svelte 4.
+
+Si le nettoyage a besoin de la valeur, enregistrez-la lors du montage de l'enfant. Pour un enfant
+monté avec son parent, capturez la valeur dans [`onMount`](/docs/svelte/lifecycle-hooks#onMount) et
+renvoyez la fonction de nettoyage depuis `onMount`.
 
 ### Validation de l'assignation à `@const` plus stricte [!VO]Stricter `@const` assignment validation
 

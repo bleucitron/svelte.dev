@@ -4,6 +4,9 @@ title: {#await ...}
 tags: template-await
 ---
 
+> [!NOTE] Lorsque `experimental.async` est activé, les blocs `{#await ...}` sont dépréciés. Utilisez
+> plutôt les [expressions `await`](await-expressions).
+
 ```svelte
 <!--- copy: false  --->
 {#await expression}...{:then name}...{:catch name}...{/await}

@@ -644,6 +644,25 @@ une référence des définitions de rôles sur le site de
 <div role="toooltip"></div>
 ```
 
+### action_deprecated
+
+```
+Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead
+```
+
+Les [attachements](@attach) sont plus flexibles et composables que les actions. Si vous utilisez une
+action existante, vous pouvez la convertir en attachement avec
+[`fromAction`](svelte-attachments#fromAction) importé depuis `svelte/attachments` :
+
+```svelte
+<script>
+	+++import { fromAction } from 'svelte/attachments';+++
+</script>
+
+<div ---use:foo--- +++{@attach fromAction(foo)}+++></div>
+<div ---use:bar={value}--- +++{@attach fromAction(bar, () => value)}+++></div>
+```
+
 ### attribute_avoid_is
 
 ```
@@ -674,6 +693,20 @@ Attributes should not contain ':' characters to prevent ambiguity with Svelte di
 Quoted attributes on components and custom elements will be stringified in a future version of Svelte. If this isn't what you want, remove the quotes
 ```
 
+### await_block_deprecated
+
+```
+`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead
+```
+
+Avec `experimental.async` activé, vous pouvez utiliser des [expressions `await`](await-expressions)
+directement dans votre markup. Pour afficher un état de chargement ou gérer les erreurs, entourez le
+contenu dans une [`<svelte:boundary>`](svelte-boundary) avec des snippets `pending` ou `failed`.
+
+À la différence de la branche d'attene d'un bloc `{#await ...}`, un snippet `pending` est uniquement
+affiché lorsque la frontière est créée la première fois. Pour les mises à jour suivantes, utilisez
+[`$effect.pending()`]($effect#$effect.pending).
+
 ### bidirectional_control_characters
 
 ```
@@ -699,11 +732,39 @@ The rest operator (...) will create a new object and binding '%name%' with the o
 Empty block
 ```
 
+### class_directive_deprecated
+
+```
+`class:` directives are deprecated. Use a `class` attribute with an object or array instead
+```
+
+Depuis Svelte 5.16, l'[attribut `class`](class#Attributes-Objects-and-arrays) accepte des objets et
+des tableaux. Utilisez un objet pour activer une ou plusieurs classes :
+
+```svelte
+<div ---class:active class:disabled={!enabled}--- +++class={{ active, disabled: !enabled }}+++>...</div>
+```
+
+Si l'élément a déjà un attribut `class`, utilisez un tableau pour la combiner avec des classes
+conditionnelles :
+
+```svelte
+<div ---class="card" class:selected--- +++class={['card', { selected }]}+++>...</div>
+```
+
 ### component_name_lowercase
 
 ```
 `<%name%>` will be treated as an HTML element unless it begins with a capital letter
 ```
+
+### const_tag_deprecated
+
+```
+`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+```
+
+Voir la section sur les [balises de déclaration](declaration-tags) pour plus d'infos.
 
 ### css_unused_selector
 
@@ -882,6 +943,21 @@ Pour corriger cela, entourez votre déclaration de variable avec `$state`.
 ```
 The `accessors` option has been deprecated. It will have no effect in runes mode
 ```
+
+### options_deprecated_component_api
+
+```
+The `compatibility.componentApi` option has been deprecated. Remove it once you have migrated to `mount`, `hydrate` or `render`
+```
+
+Si vous donnez la valeur `5` à `compatibility.componentApi`, vous pouvez supprimez cette option sans
+rien changer d'autre.
+C'est la valeur par défaut.
+
+Si vous lui donnez la valeur `4`, commencez par [migrer le code qui instancie les
+composants](v5-migration-guide#Components-are-no-longer-classes) pour utilisez `mount` ou `hydrate`
+sur le client et `render` sur le serveur. Mettez à jour toute dépendance qui utiliserait toujours
+l'API basée sur les classes.
 
 ### options_deprecated_immutable
 

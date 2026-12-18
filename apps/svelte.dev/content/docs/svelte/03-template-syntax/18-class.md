@@ -4,8 +4,7 @@ title: class
 tags: template-class
 ---
 
-Il y a deux manières de définir des classes sur les éléments : l'attribut `class`, et la directive
-`class:`.
+Utilisez plutôt l'attribut `class` pour définir des classes sur des éléments.
 
 ## Attributs [!VO]Attributes
 
@@ -23,7 +22,7 @@ Les valeurs primitives sont traitées comme n'importe quel autre attribut :
 ### Objets et tableaux [!VO]Objects and arrays
 
 Depuis Svelte 5.16, `class` peut être un objet ou un tableau, et sera convertie en chaîne de
-caractères en utilisant [clsx](https://github.com/lukeed/clsx).
+caractères de manière similaire à [clsx](https://github.com/lukeed/clsx).
 
 Si la valeur est un objet, les clés truthy sont ajoutées :
 
@@ -51,8 +50,18 @@ Notez que peu importe si vous utilisez la forme tableau ou la forme objet, vous 
 plusieurs classes en même temps avec une seule condition, ce qui est particulièrement utile si vous
 utilisez des outils comme Tailwind.
 
+À la différence de clsx, Svelte vous permet de supprimer une classe ajoutée précédemment dans le
+tableau en lui donnant la valeur `false`.
+Lui donner la valeur `undefined` la laisse inchangée :
+
+```svelte
+<div class={['foo bar', { bar: false }]}>...</div> <!-- class="foo" -->
+<div class={['foo bar', { bar: undefined }]}>...</div> <!-- class="foo bar" -->
+```
+
 Les tableaux peuvent contenir des tableaux et des objets, et clsx se chargera de les "aplatir". Ceci
 est utile pour combiner les classes locales avec des props, par exemple :
+
 
 ```svelte
 <!--- file: Button.svelte --->
@@ -99,8 +108,8 @@ composant :
 
 ## La directive `class:` [!VO]The `class:` directive
 
-Avant Svelte 5.16, la directive `class:` était la manière la plus efficace de définir des classes de
-manière conditionnelle sur des éléments.
+> [!LEGACY] La directive `class:` est dépréciée. Utilisez plutôt l'attribut `class` avec [les
+> objects et tableaux](#Attributes-Objects-and-arrays).
 
 ```svelte
 <!-- ces écritures sont équivalentes -->
@@ -114,6 +123,3 @@ de la classe coïncide avec la valeur :
 ```svelte
 <div class:cool class:lame={!cool}>...</div>
 ```
-
-> [!NOTE] À moins que vous n'utilisiez une version ancienne de Svelte, il est recommandé d'éviter
-> `class:`, puisque la syntaxe d'attribut est plus puissante et plus flexible.

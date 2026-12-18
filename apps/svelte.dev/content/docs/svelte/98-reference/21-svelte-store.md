@@ -124,6 +124,23 @@ function readonly<T>(store: Readable<T>): Readable<T>;
 
 ## toStore
 
+Crée un store depuis une fonction qui renvoie un state, et (pour faire un store d'écriture), une
+deuxième fonction optionnelle qui définit ce state.
+
+```ts
+import { toStore } from 'svelte/store';
+
+let count = $state(0);
+
+const store = toStore(() => count, (v) => (count = v));
+```
+
+Le store se met à jour lorsque l'état que lit `get` change. Si `get` renvoie un objet `$state` sans
+lire ses propriétés, comme `() => state`, alors changer une propriété avec `state.nested = value` ne
+met pas à jour le store, car `get` renvoie toujours le même objet.
+Pour mettre à jour le store lorsqu'une propriété imbriquée change, lisez cette propriété dans `get`,
+par exemple avec `toStore(() => $state.snapshot(state))`.
+
 <div class="ts-block">
 
 ```dts

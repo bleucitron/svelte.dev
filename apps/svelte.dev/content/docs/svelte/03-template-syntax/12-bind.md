@@ -471,6 +471,25 @@ composant.
 <canvas bind:this={canvas}></canvas>
 ```
 
+Si une expression [`$derived`]($derived) lit la référence avant que l'élément ne soit monté,
+déclarez la référence avec un [`$state`]($state). Dans cet exemple, `context` vaut initialement
+`undefined`. Lorsque Svelte assigne l'élément à `canvas`, `context` se met à jour et le bouton
+devient actif.
+
+<!-- codeblock:start {"title":"Using bind:this with $derived"} -->
+```svelte
+<!--- file: App.svelte --->
+<script>
+	/** @type {HTMLCanvasElement | undefined} */
+	let canvas = $state();
+	const context = $derived(canvas?.getContext('2d'));
+</script>
+
+<canvas bind:this={canvas}></canvas>
+<button disabled={!context} onclick={() => context?.fillRect(0, 0, 50, 50)}>Draw</button>
+```
+<!-- codeblock:end -->
+
 Les composants acceptent aussi des liaisons `bind:this`, vous permettant d'interagir
 programmatiquement avec les instances de composant.
 

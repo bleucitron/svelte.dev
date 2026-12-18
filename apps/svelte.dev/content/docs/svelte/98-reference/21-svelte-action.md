@@ -8,6 +8,13 @@ Ce module fournit des types pour les [actions](use), qui ont été remplacées p
 
 ## Action
 
+<blockquote class="tag deprecated note">
+
+Utilisez plutôt `Attachment` importé depuis `svelte/attachments`. Voir [la section sur les
+attachements](/docs/svelte/@attach).
+
+</blockquote>
+
 Une "action" est une fonction qui est appelée lorsqu'un élément est créé.
 Vous pouvez utiliser cette interface pour les typer.
 L'exemple qui suit définit une action qui ne fonctionne que sur des éléments `<div>` et prend en
@@ -52,6 +59,13 @@ interface Action<
 </div></div>
 
 ## ActionReturn
+
+<blockquote class="tag deprecated note">
+
+Utilisez plutôt des [attachements](/docs/svelte/@attach). Ils peuvent renvoyer une fonction de
+nettoyage directement.
+
+</blockquote>
 
 Les actions peuvent renvoyer un objet contenant les deux propriétés définies dans cette interface.
 Les deux sont optionnelles.

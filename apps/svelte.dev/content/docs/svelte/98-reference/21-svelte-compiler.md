@@ -44,6 +44,32 @@ composant.
 ```dts
 function compile(
 	source: string,
+	options: CompileOptions & {
+		modernAst?: true;
+	}
+): CompileResult;
+```
+
+</div>
+
+<div class="ts-block">
+
+```dts
+function compile(
+	source: string,
+	options: CompileOptions & {
+		modernAst: false;
+	}
+): CompileResult;
+```
+
+</div>
+
+<div class="ts-block">
+
+```dts
+function compile(
+	source: string,
 	options: CompileOptions
 ): CompileResult;
 ```
@@ -99,21 +125,15 @@ function migrate(
 
 ## parse
 
-La fonction `parse` parse un composant, ne renvoyant que son Arbre Syntaxique Abstrait (AST).
-
-L'option `modern` (`false` par défaut en Svelte 5) oblige le parser à renvoyer un AST moderne plutôt
-qu'un AST legacy. `modern` aura pour valeur par défaut `true` en Svelte 6, et l'option sera
-supprimée en Svelte 7.
+Parse un composant et renvoie son AST.
 
 <div class="ts-block">
 
 ```dts
 function parse(
 	source: string,
-	options: {
-		filename?: string;
+	options: ParseOptions & {
 		modern: true;
-		loose?: boolean;
 	}
 ): AST.Root;
 ```
@@ -125,13 +145,20 @@ function parse(
 ```dts
 function parse(
 	source: string,
-	options?:
-		| {
-				filename?: string;
-				modern?: false;
-				loose?: boolean;
-		  }
-		| undefined
+	options: ParseOptions & {
+		modern: false;
+	}
+): Record<string, any>;
+```
+
+</div>
+
+<div class="ts-block">
+
+```dts
+function parse(
+	source: string,
+	options?: ParseOptions | undefined
 ): Record<string, any>;
 ```
 
@@ -1006,14 +1033,17 @@ componentApi?: 4 | 5;
 
 <div class="ts-block-property-bullets">
 
+- <span class="tag deprecated">déprécié</span> Utilisez plutôt `mount` ou `hydrate` sur le client et
+`render` sur le serveur.
 - <span class="tag">par défaut</span> `5`
 
 </div>
 
-Applique une transformation de sorte que les exports par défaut des fichiers Svelte puisse toujours
-être instanciés de la même façon qu'ils l'étaient en Svelte 4 — une classe lorsque vous compilez
-pour le navigateur (comme si vous utilisiez `createClassComponent(MyComponent, {...})` depuis
-`svelte/legacy`) ou un objet avec une méthode `.render(...)` lorsque vous compilez pour le serveur.
+Lorsqu'il vaut `4`, applique une transformation de sorte que les exports par défaut des fichiers
+Svelte puisse toujours être instanciés de la même façon qu'ils l'étaient en Svelte 4 — une classe
+lorsque vous compilez pour le navigateur (comme si vous utilisiez `createClassComponent({ component:
+MyComponent, ...options })` depuis `svelte/legacy`) ou un objet avec une méthode `.render(...)`
+lorsque vous compilez pour le serveur.
 
 </div>
 </div></div>
@@ -1112,7 +1142,7 @@ modernAst?: boolean;
 
 </div>
 
-Si `true`, renvoie la version moderne de l'AST.
+Si `true`, renvoie la version moderne de l'AST. L'AST legacy (`false`) est déprécié.
 Vaudra `true` par défaut dans Svelte 6, et l'option sera supprimée dans Svelte 7.
 
 </div>
@@ -1449,6 +1479,71 @@ L'export par défaut d'un module de custom renderer doit être un objet créé a
 
 </div>
 </div></div>
+
+</div>
+</div></div>
+
+## ParseOptions
+
+<div class="ts-block">
+
+```dts
+interface ParseOptions {/*…*/}
+```
+
+<div class="ts-block-property">
+
+```dts
+filename?: string;
+```
+
+<div class="ts-block-property-details">
+
+<div class="ts-block-property-bullets">
+
+- <span class="tag deprecated">déprécié</span> Cette option est inutilisée et sera supprimée dans
+Svelte 6.
+
+</div>
+
+</div>
+</div>
+
+<div class="ts-block-property">
+
+```dts
+loose?: boolean;
+```
+
+<div class="ts-block-property-details">
+
+<div class="ts-block-property-bullets">
+
+- <span class="tag since">disponible depuis la version</span> v5.13.0
+
+</div>
+
+Essaye de renvoyer un AST même si l'input ne peut pas compiler.
+
+</div>
+</div>
+
+<div class="ts-block-property">
+
+```dts
+modern?: boolean;
+```
+
+<div class="ts-block-property-details">
+
+<div class="ts-block-property-bullets">
+
+- <span class="tag">par défaut</span> `false`
+
+</div>
+
+Si vaut `true`, renvoie la version moderne de l'AST. L'AST legacy (`false`) est déprécié.
+Vaudra `true` par défaut dans Svelte 6, et l'option sera supprimée dans Svelte 7.
 
 </div>
 </div></div>

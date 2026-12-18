@@ -264,18 +264,31 @@ function withProps<TComponent extends Component<any>>(
 withProps(MonComposant, { foo: 'bar' });
 ```
 
-Pour déclarer qu'une variable attend le constructeur ou une instance d'un composant :
+Utilisez `typeof MyComponent` pour récupérer le type d'un composant Svelte 5. Pour typer les exports
+disponibles via [`bind:this`](bind#bind:this), utilisez `ReturnType<typeof MyComponent>`. Ceci
+fonctionne pour les composants dynamiques passés en tant que props.
 
 ```svelte
 <script lang="ts">
-	import MyComponent from './MyComponent.svelte';
+	import type { Component } from 'svelte';
 
-	let componentConstructor: typeof MyComponent = MyComponent;
-	let componentInstance: MyComponent;
+	interface Props {
+		DynamicComponent: Component<{ label: string }, { focus: () => void }>;
+	}
+
+	let { DynamicComponent }: Props = $props();
+	let componentInstance: ReturnType<typeof DynamicComponent> | null = $state(null);
 </script>
 
-<MyComponent bind:this={componentInstance} />
+<DynamicComponent label="Name" bind:this={componentInstance} />
+<button onclick={() => componentInstance?.focus()}>Focus input</button>
 ```
+
+L'exemple initialise la liaison vers `null`. Svelte assigne l'instance lorsque le composant est
+monté et supprime la liaison vers `null` lorsqu'il est démonté.
+
+> [!LEGACY] Avec Svelte 4, un composant importé était une classe, ce qui implique que `MyComponent`
+> lui-même était son type d'instance.
 
 ## Améliorer les types natifs du DOM [!VO]Enhancing built-in DOM types
 

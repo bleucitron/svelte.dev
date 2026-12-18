@@ -4,12 +4,9 @@ title: use:
 ---
 
 > [!NOTE]
-> À partir de la version de Svelte 5.29, envisagez plutôt l'usage d'[attachements](@attach), car ils
-> sont plus flexibles et composables.
-
-Les actions sont des fonctions appelées lorsqu'un élément est monté. Elles sont ajoutées grâce à la
-directive `use:`, et vont généralement utiliser un `$effect` afin qu'elles puissent réinitialiser
-n'importe quel état lorsque l'élément est démonté.
+> Les actions sont dépréciées en faveur des [attachements](@attach), disponibles depuis Svelte 5.29.
+> Vous pouvez convertir les actions existantes en attachements avec
+> [`fromAction`](svelte-attachments#fromAction).
 
 
 ```svelte

@@ -140,7 +140,6 @@ utilisé pour rendre le snippet `failed`. Cet objet sera sérialisé et utilisé
 snippet dans le navigateur.
 
 ```js
-// @errors: 1005
 import { render } from 'svelte/server';
 import App from './App.svelte';
 
@@ -154,7 +153,7 @@ const { head, body } = await render(App, {
 		return {
 			message: 'Une erreur s\'est produite !'
 		};
-	};
+	}
 });
 ```
 

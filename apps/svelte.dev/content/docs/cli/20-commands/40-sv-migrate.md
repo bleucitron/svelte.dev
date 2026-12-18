@@ -98,6 +98,15 @@ composants utilisant les runes ou activant le mode runes explicitement seront mi
 Les balises de déclaration nécessitent Svelte 5.56, ce qui implique que la migration va mettre à
 jour `svelte` dans votre fichier `package.json` s'il référençait une version plus ancienne.
 
+### `typescript-7`
+
+Migre un projet Svelte 5 ou SvelteKit 3 vers TypeScript 7.1 en utilisant des content mappers. Les
+projets SvelteKit obtiennent également des annotations de type explicites pour les fichiers `.ts` et
+`.js` (`+page`, `+pags.server`, `+layout`, `+layout.server`, `+server`, les hooks et les matchers de
+paramètres) qui se basaient précédemment sur des annotations de types automatiques — TypeScript 7 ne
+fournit plus de manière de se raccrocher aux fichiers `.ts` et `.js`. Les projets SvelteKit v2 ou
+plus anciens doivent d'abord lancer `sv migrato sveltekit-3`.
+
 ## Migrations legacy [!VO]Legacy migrations
 
 Les migrations ci-dessous sont exécutées avec `svelte-migrate@1`. Elles restent disponibles pour que
