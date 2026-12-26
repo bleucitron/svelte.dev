@@ -57,11 +57,10 @@ soit précisé, auquel cas les fichiers CommonJS devraient avoir un nom se termi
 - `main` devrait être défini si `exports` ne l'est pas. Il doit correspondre soit à un fichier
 CommonJS ou ESM et adhérer au point précédent. Si un champ `module` est défini, il doit faire
 référence à un fichier ESM.
-- Les composants Svelte devraient être distribués en tant que fichiers `.svelte` non compilés avec
-tout autre fichier JS du paquet écrit exclusivement en ESM. Les scripts personnalisés et les
-langages de style, comme TypeScript et SCSS, devraient être préprocessés en tant que JS et CSS
-vanille respectivement. Nous recommandons d'utiliser [`svelte-package`](./packaging) pour packager
-des librairies Svelte, qui se chargera de tout cela pour vous.
+- Distribuez les composants Svelte en tant que fichiers `.svelte` non compilés et les fichiers
+JavaScript en tant que ESM. Si vos composants utilisent des langages ou de la syntaxe que Svelte ne
+peut pas traiter directement, comme du SCSS, pré-processez ces composants avant de lancer
+[`svelte-package`](./packaging).
 
 Les librairies fonctionnent mieux dans le navigateur avec Vite lorsqu'elles fournissent une version
 ESM, particulièrement si elles sont une dépendance d'une librairie de composants Svelte. Vous

@@ -38,6 +38,14 @@ Ne pas avertir à propos des téléchargements d'add-ons communautaires.
 > [!NOTE] Les mainteneurs de Svelte ne vérifient pas le code des add-ons communautaires !
 > Utiliser avec précaution.
 
+### `--update-catalogs`
+
+Permet aux add-ons de mettre à jour des entrées de catalog pnpm, Yarn ou Bun sans en demander
+l'autorisation. Par défaut, `sv add` montre les changements proposés et demande une confirmation
+avant de les appliquer. Tout paquet du workspace utilisant ces entrées accèdera aux nouvelles
+versions. Décliner n'annule pas les précédents changements sur d'autres fichiers que l'add-on aurait
+pu avoir déjà fait.
+
 ### `--install <package-manager>`
 
 Installe les dépendances avec le gestionnaire de paquets spécifié :

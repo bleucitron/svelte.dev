@@ -81,6 +81,47 @@ Met à jour l'usage de `$app/stores` vers `$app/state` dans les fichiers `.svelt
 migration](/docs/kit/migrating-to-sveltekit-2#SvelteKit-2.12:-$app-stores-deprecated) pour plus de
 détails.
 
+### `class`
+
+Remplace les [directives `class:`](../svelte/class) avec un unique attribut `class` dans les
+fichiers `.svelte`, à la fois en mode runes et en mode legacy. Par exemple, `<div class="card"
+class:active class:disabled={!enabled}>` devient `<div class={['card', { active, disabled: !enabled
+}]}>`.
+
+La migration laisse un commentaire `@migration-task` lorsqu'un étalement pourrait fournir l'attribut
+`class`, lorsqu'une directive pourrait supprimer une classe existante, ou lorsque la fusion de
+classes pourrait provoquer la ré-exécution d'un appel ou d'une expression `await` lors de mises à
+jour n'ayant rien à voir. La migration marque également les noms de classe contenant des anti-slash
+que des outils CSS comme Tailwind scannent dans le code source. Sur des `<svelte:element>` et des
+inputs ayant un attribut `defaultValue` ou `defaultChecked`, la migration marque les expressions de
+classe pouvant provoquer des rendus différents sur le serveur et sur le client.
+
+La migration traite une syntaxe raccourcie comme `{Class}` en tant que `class`, mais la marque comme
+ayant besoin d'une revue manuelle si l'élément a un autre attribut `class` ou une syntaxe
+d'étalement. Faites la revue de ces raccourcis sur les éléments SVG et MathML même lorsqu'ils
+semblent être isolés : les noms d'attributs sont sensibles à la casse.
+
+Passez en revue les valeurs de classe dynamiques à la recherche de doublons : à la différence de
+`class:active`, `{ active: false }` dans un tableau de classes ne supprimera pas la class `active`
+amenée par une autre entrée de classe. Si vous vous reposez sur un booléen ou sur la valeur `0`
+devenant un nom de classe, convertissez-la explicitement en une chaîne de charactères. Les tableaux
+de classes ignorent ces valeurs.
+
+Pour pouvoir supporter les objets et tableaux de classe sur des éléments personnalisés aussi bien
+que des éléments ordinaires, la migration met à jour `svelte` dans votre fichier `package.json` s'il
+prévoit une version de Svelte inférieure à 5.16.3. Si la version ne peut pas être déterminée (par
+exemple, lorsque vous utilisez un catalog de gestionnaire de paquet), la migration vous avertit et
+vous invite à la vérifier manuellement. Les commandes `sv migrate class` et `sv migrate const`
+vérifient toutes les deux `peerDependencies.svelte` sans le modifier, même s'il s'agit de la seule
+dépendance Svelte de votre librairie. Passez en revue la gamme de versions si vous voyez un
+avertissement.
+
+Dans un monorepo, `sv migrate class` et `sv migrate const` ignorent les paquets imbriqués et leur
+fichier `package.json`. Lancez la migration dans chaque paquet Svelte en utilisant `--cwd <path>`
+afin qu'elle vérifie que la bonne version de Svelte est utilisée. Si le paquet hérite de la version
+de Svelte du workspace, la migration vous avertit lorsque la version a besoin d'une revue plutôt que
+de l'ajouter en tant que dépendance locale.
+
 ### `const`
 
 Migre les balises legacy [`{@const ...}`](../svelte/@const vers des [balises de
@@ -106,6 +147,31 @@ projets SvelteKit obtiennent également des annotations de type explicites pour 
 paramètres) qui se basaient précédemment sur des annotations de types automatiques — TypeScript 7 ne
 fournit plus de manière de se raccrocher aux fichiers `.ts` et `.js`. Les projets SvelteKit v2 ou
 plus anciens doivent d'abord lancer `sv migrato sveltekit-3`.
+
+Si votre projet utilise `catalog:` ou `catalog:name`, la migration met à jour les versions
+référencées dans `pnpm-workspace.yaml` (pnpm), `.yarnrc.yml` (Yarn), ou le fichier `package.json` à
+la racine du workspace (Bun). Elle affiche les changements proposés et demande une confirmation
+avant d'écrire tout fichier. Les autres paquets utilisant les mêmes entrées obtiendront également
+les nouvelles versions. Pour migrer uniquement une application, donnez-lui d'abord des entrées de
+catalogue séparées ou des versions inlinées.
+
+Lorsque vous ajoutez le content mapper de Svelte, la migration cherche des fichiers sources Svelte
+dans le workspace et les dépendances locales. Si dans un second temps vous ajoutez une dépendance ou
+changez comment elle est installée, vous pourriez avoir besoin de mettre à jour les chemins
+`include` du mapper dans votre `tsconfig.json` ou `jsconfig.json`.
+
+La migration ignore les composants ayant des déclarations associées afin que TypeScript utilise
+leurs types publics. Si un paquet exporte un fichier `.svelte` directement et que TypeScript
+rapporte une erreur `TS18140` malgré un fichier `.svelte.d.ts` associé, ajoutez une condition
+`types` pointant vers la déclaration avant les conditions d'environnement d'exécution dans la map
+`exports` du paquet.
+
+### `package-4`
+
+Met à jour une librairie de `@sveltejs/package` 3 vers sa version 4. Si vous n'utilisez pas encore
+Svelte 5, lancez d'abord `sv migrate svelte-5`. Lancez d'abord `sv migrate typescript-7` si votre
+librairie utilise une version de SvelteKit antérieure à 3.5, ou si elle utilise `svelte-check` (y
+compris via `sv check`) sans le content mapper de Svelte.
 
 ## Migrations legacy [!VO]Legacy migrations
 
@@ -170,6 +236,17 @@ options correspondantes pour une utilisation interactive.
 
 Ces options ne s'appliquent pas aux migrations legacy. Les migrations legacy ne supportent pas la
 sélection de tâches ou de fichiers, et ont leur propre comportement d'installation de dépendances.
+
+### `--update-catalogs`
+
+Permet aux migrations de mettre à jour les entrées de catalogue pnpm, Yarn ou Bun sans en demander
+l'autorisation. Utiliser uniquement `--confirm` n'autorise pas la modification du catalogue. Pour
+un usage non interactif, passez à la fois `--confirm` et `--update-catalogs` lorsque des
+changements de catalogue sont nécessaires.
+
+Par défaut, `sv migrate` affiche les modifications suggérées du catalogue et demande une
+autorisation avant de les appliquer. Décliner l'autorisation n'annule pas les modifications qu'une
+précédente tâche a déjà effectué sur d'autres fichiers.
 
 ### `--files <glob>`
 

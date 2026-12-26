@@ -20,19 +20,17 @@ servez lors de vos développements.
 `src/lib` et générer un dossier `dist` (qui peut être [configuré](#Options)) contenant les choses
 suivantes :
 
-- Tous les fichiers de `src/lib`. Les composants Svelte seront pré-processés, les fichiers
-TypeScript seront transpilés vers JavaScript.
-- Les définitions de type (les fichiers `.d.ts`) sont générées pour les fichiers Svelte, JavaScript
-et TypeScript. Pour cela, vous avez besoin d'installer `typescript >= 4.0.0`. Les définitions de
-type sont placées à côté de leur implémentation, les fichiers `.d.ts` écrit à la main sont copiés
-tels quels. Vous pouvez [désactiver la génération de types](#Options), mais nous vous le
-déconseillons fortement — les personnes utilisant votre librairie pourrait utiliser TypeScript,
-raison pour laquelle ils pourraient avoir besoin de ces fichiers de définition de type.
+- `dist/src` – contient les fichiers utilisés au moment de l'exécution. Les fichiers TypeScript sont
+  transpilés vers JavaScript. Les composants Svelte sont copiés tels quels à l'exception de la
+ré-écriture des imports.
+- `dist/types` – contient les [définitions de type](#TypeScript) et leurs [declaration
+maps](#Source-maps). Les fichiers JSON sont également copiés ici afin que les imports dans les
+déclarations puissent être résolus. Vous pouvez [désactiver la génération](#Options), mais nous
+recommandons de publier les types même si vous écrivez votre librairie en JavaScript.
 
-> [!NOTE] La version 1 de `@sveltejs/package` générait un fichier `package.json`. Ce n'est plus le
-> cas, et désormais le fichier `package.json` de votre projet sera validé et utilisé. Si vous
-> utilisez toujours la version 1, voir [cette PR](https://github.com/sveltejs/kit/pull/8922) pour
-> obtenir des instructions de migration.
+`svelte-package` vérifie également si votre fichier `package.json` contient des erreurs classiques.
+Si vous mettez à jour une librairie existante, consultez la section [Migrer de la version 3 à la
+version 4](#Migrating-from-version-3-to-4).
 
 ## Anatomie d'un package.json [!VO]Anatomy of a package.json exports
 
@@ -97,8 +95,8 @@ de votre paquet :
 {
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"svelte": "./dist/index.js"
+			"types": "./dist/types/index.d.ts",
+			"svelte": "./dist/src/index.js"
 		}
 	}
 }
@@ -116,16 +114,15 @@ Les clés `types` et `svelte` sont des [conditions
 d'export](https://nodejs.org/api/packages.html#conditional-exports). Elles précisent aux outillages
 quels fichiers importer lorsqu'ils traitent l'import `votre-librairie` :
 
-- TypeScript voit la condition `types` et cherche le fichier de définitions. Si vous ne publiez pas
+- TypeScript voit la condition `types` et cherche les définitions dans le dossier `dist/types`
+(assurez-vous de mettre `types` avant les conditions d'exécution). Si vous ne publiez pas
 de définitions de types, vous pouvez omettre cette condition.
 - Les outillages conscients de Svelte vont voir la condition `svelte` et comprendre qu'il s'agit
 d'une librairie de composants Svelte. Si vous publiez une librairie qui n'exporte aucune composant
 Svelte et qui pourrait tout aussi bien fonctionner dans des projets non-Svelte (par exemple une
 librairie de stores Svelte), vous pouvez remplacer cette condition par `default`.
 
-> [!NOTE] Les versions précédentes de `@svelte/package` avaient également un export `package.json`.
-> Ce n'est plus le cas dans la mise en place par défaut car tous les outillages peuvent maintenant
-> s'accomoder d'un fichier `package.json` qui ne serait pas explicitement exporté.
+Vous n'avez pas besoin d'exporter `./package.json` explicitement.
 
 Vous pouvez ajuster `exports` à votre convenance et fournir plus de points d'entrée. Par exemple, si
 à la place d'un fichier `src/lib/index.js` qui ré-exporterait des composants vous souhaitez exposer
@@ -136,8 +133,8 @@ suivant...
 {
 	"exports": {
 		"./Foo.svelte": {
-			"types": "./dist/Foo.svelte.d.ts",
-			"svelte": "./dist/Foo.svelte"
+			"types": "./dist/types/Foo.d.svelte.ts",
+			"svelte": "./dist/src/Foo.svelte"
 		}
 	}
 }
@@ -154,93 +151,34 @@ declare module 'votre-librairie/Foo.svelte';
 import Foo from 'votre-librarie/Foo.svelte';
 ```
 
-> [!NOTE] Ayez conscience que faire cela nécessite plus d'attention si vous fournissez les
-> définitions de type. Apprenez-en plus sur cet inconvénient [ici](#TypeScript).
-
 En général, chaque clé du dictionnaire d'exports est le chemin que l'utilisateur ou utilisatrice
 devra utiliser pour importer quelque chose de votre paquet, et la valeur est le chemin vers le
 fichier qui sera importé ou un dictionnaire de conditions d'exports qui contient ces chemins de
 fichier.
 
-In general, each key of the exports map is the path the user will have to use to import something
-from your package, and the value is the path to the file that will be imported or a map of export
-conditions which in turn contains these file paths.
-
 Apprenez-en plus sur les `exports`
 [ici](https://nodejs.org/docs/latest-v18.x/api/packages.html#package-entry-points).
 
-### svelte
-
-Ce champ est un champ historique qui permettait aux outillages de reconnaître les librairies de
-composants Svelte. Il n'est plus nécessaire lorsque vous utilisez la [condition
-d'export](#Anatomy-of-a-package.json-exports) `svelte`, mais pour des raisons de rétro-compatibilité
-avec des outillages anciens qui n'auraient pas encore conscience des conditions d'export, il est
-pertinent de le garder accessible. Il devrait pointer vers votre point d'entrée racine.
-
-```json
-{
-	"svelte": "./dist/index.js"
-}
-```
-
 ## TypeScript
 
-Vous devriez fournir les définitions de type de votre librairie même si vous n'utilisez pas
-TypeScript, afin que les personnes qui utilisent TypeScript aient une autocomplétion correcte
-lorsqu'elles utilisent votre librairie. `@sveltejs/package` rend le processus de génération de types
-globalement opaque. Par défaut, lorsque vous empaquetez votre librairie, les définitions de type
-sont auto-générées pour les fichiers JavaScript, TypeScript et Svelte. Tout ce que vous avez à faire
-est vous assurer que la condition `types` dans le dictionnaire
-d'[exports](#Anatomy-of-a-package.json-exports) pointe vers les fichiers appropriés. Lorsque vous
-initialisez un projet de librairie via `npx sv create`, ceci est automatiquement fait pour
-l'export racine.
+`svelte-package` utilise un projet TypeScript pour tout le [dossier d'entrées](#Options). Il fournit
+son propre content mapper pour les fichiers `.svelte` uniquement, indépendamment des mappers
+configurés dans votre fichier `tsconfig.json` ou `jsconfig.json`.
 
-Si toutefois vous avez d'autres exports que l'export racine — par exemple si vous souhaitez fournir
-un import `votre-librairie/foo` — vous devez vous charger de fournir correctement les définitions de
-type. Malheureusement, par défaut TypeScript ne va _pas_ résoudre la condition `types` pour un
-export tel que `{ "./foo": { "types": "./dist/foo.d.ts", ... }}`. À la place, il va chercher un
-fichier `foo.d.ts` relatif à la racine de votre librairie (c-à-d `votre-librairie/foo.d.ts` au lieu
-de `votre-librairie/dist/foo.d.ts`). Pour régler ce problème, vous avez deux options :
+Pointez la condition `types` de chaque [export](#Anatomy-of-a-package.json-exports) vers la
+déclaration correspondante. Notez la différence entre un composant et un module qui utilisent des
+runes :
 
-La première option est d'obliger les gens utilisant votre librairie à définir l'option
-`moduleResolution` de leur fichier `tsconfig.json` (ou `jsconfig.json`) à la valeur `bundler`
-(disponible depuis TypeScript 5, ce qui est la meilleure option et celle recommandée pour le futur),
-`node16` ou` nodenext`. Ceci impose à TypeScript de se servir du dictionnaire d'exports pour
-résoudre correctement les types.
+- `dist/src/index.js` → `dist/types/index.d.ts`
+- `dist/src/Foo.svelte` → `dist/types/Foo.d.svelte.ts`
+- `dist/src/Foo.svelte.js` → `dist/types/Foo.svelte.d.ts`
 
-La deuxième option est d'"abuser" de la fonctionnalité `typesVersions` de TypeScript pour connecter
-les types. C'est un champ du fichier `package.json` que TypeScript utilise pour vérifier différentes
-définitions de types dépendant de la version de TypeScript, et qui contient également un
-dictionnaire de chemins permettant cela. Nous utilisons cette fonctionnalité de dictionnaire pour
-obtenir le fonctionnement que nous souhaitons. Pour l'export `foo` mentionné plus haut, le champ
-`typesVersions` correspondant ressemble à ceci :
-
-```json
-{
-	"exports": {
-		"./foo": {
-			"types": "./dist/foo.d.ts",
-			"svelte": "./dist/foo.js"
-		}
-	},
-	"typesVersions": {
-		">4.0": {
-			"foo": ["./dist/foo.d.ts"]
-		}
-	}
-}
-```
-
-La clé `>4.0` précise à TypeScript de vérifier dans le dictionnaire fourni que la version de
-TypeScript utilisée est supérieure à 4 (ce qui en pratique devrait toujours être vrai). Ce
-dictionnaire dit à TypeScript que les définitions de type pour `votre-librairie/foo` se trouvent
-dans `./dist/foo.d.ts`, ce qui reproduit la condition `exports`. Vous avez également le joker `*` à
-votre disposition pour rendre disponibles plusieurs définitions de types à la fois sans vous
-répéter. Notez que si vous choisissez d'utiliser `typesVersions`, vous devez y déclarer tous les
-imports de type, même celui concernant l'import racine (défini en tant que `"index.d.ts": [..]`).
-
-Vous pouvez en apprendre plus sur cette fonctionnalité
-[ici](https://www.typescriptlang.org/docs/handbook/declaration-files/publishing.html#version-selection-with-typesversions).
+Par défaut, `svelte-package` génère les déclarations et copie les déclarations écrites à la main
+vers le dossier `dist/types`. Si les deux devaient produire le même fichier, la compilation
+échouerait. Par exemple, si vous avez `index.js` et `index.d.ts`, renommez les déclarations écrites
+à la main en tant que `public.d.ts` et pointez la condition `types` vers `./dist/types/public.d.ts`.
+Si vous fournissez uniquement vos propres déclarations, utilisez `--no-types` pour les copier sans
+en générer de nouvelles.
 
 ## Bonnes pratiques [!VO]Best practices
 
@@ -269,22 +207,22 @@ y figurant, cette modification devrait être considérée comme un breaking chan
 {
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
+			"types": "./dist/types/index.d.ts",
 // changer `svelte` en `default` est un breaking change :
----			"svelte": "./dist/index.js"---
-+++			"default": "./dist/index.js"+++
+---			"svelte": "./dist/src/index.js"---
++++			"default": "./dist/src/index.js"+++
 		},
 // supprimer cette ligne est un breaking change :
 ---		"./foo": {
-			"types": "./dist/foo.d.ts",
-			"svelte": "./dist/foo.js",
-			"default": "./dist/foo.js"
+			"types": "./dist/types/foo.d.ts",
+			"svelte": "./dist/src/foo.js",
+			"default": "./dist/src/foo.js"
 		},---
 // l'ajout de cette ligne ne pose pas de souci :
 +++		"./bar": {
-			"types": "./dist/bar.d.ts",
-			"svelte": "./dist/bar.js",
-			"default": "./dist/bar.js"
+			"types": "./dist/types/bar.d.ts",
+			"svelte": "./dist/src/bar.js",
+			"default": "./dist/src/bar.js"
 		}+++
 	}
 }
@@ -326,9 +264,8 @@ en ajoutant `src/lib` à `files` dans votre fichier `package.json` :
 `files` devrait inclure ce dossier. Vaut par défaut `dist`
 - `-p`/`--preserve-output` — empêche la suppression du dossier d'output avant le packaging. Vaut par
 défaut `false`, ce qui veut dire que le dossier d'output sera d'abord vidé
-- `-t`/`--types` — si oui ou non créer des définitions de type (des fichiers `.d.ts`). Nous
-recommandons fortement de le faire car cela améliore globalement la qualité de l'écosytème. Vaut
-par défaut `true`
+- `-t`/`--types` — génère les [définitions de type](#TypeScript) (par défaut). Utilisez `--no-types`
+pour désactiver la génération
 - `--tsconfig` — le chemin vers un fichier tsconfig ou jsconfig. Lorsque non fourni,
 `svelte-package` va chercher un fichier tsconfig/jsconfig à l'étage supérieur du workspace actuel.
 
@@ -351,10 +288,31 @@ inclure le nom du fichier avec l'extension :
 import { something } from './something+++/index.js+++';
 ```
 
-Si vous utilisez TypeScript, vous devez importer les fichiers `.ts` de la même manière, mais en
-utilisant un suffixe `.js`, et _non_ `.ts`. (Ceci est une décision de design de TypeScript, en
-dehors de notre contrôle.) Définir `"moduleResolution": "NodeNext"` dans votre `tsconfig.json` ou
-`jsconfig.json` vous aidera à faire cela.
+Pour un fichier TypeScript comme `src/lib/helper.ts`, vous pouvez importer soit `./helper.js` soit
+`./helper.ts`. `svelte-package` ré-écrit toujours les imports `.ts` et `.mts` vers `.js` et
+`.mjs` dans les fichiers d'exécution, y compris les motifs statiques `import.meta.glob`.
 
-Tous les fichiers à l'exception des fichiers Svelte (qui sont préprocessés) et les fichiers
-TypeScript (qui sont transpilés vers JavaScript) sont copiés tels quels.
+## Migrer de la version 3 à la version 4 [!VO]Migrating from version 3 to 4
+
+- Utilisez Svelte 5 ou plus récent. `svelte-package` installe TypeScript 7 en tant que dépendance,
+afin que vous n'ayez pas à mettre à jour la version de TypeScript de votre projet. Exécuter
+`svelte-package` requiert Node.js `^24.22.0 || >=26.9.0`. Ce pré-requis ne s'applique pas au projets
+qui consomment votre librairie.
+- Les fichiers d'exécution sont désormais placés dans `dist/src` et les déclarations dans
+`dist/types`. Mettez à jour chaque [point d'entrée](#Anatomy-of-a-package.json-exports), y compris
+les exports joker et les `main`, `module` et `types` racine. Vérifiez également chaque chemin de
+`sideEffects`. Pour les exports directs de composants, modifiez `./dist/Foo.svelte.d.ts` en
+`./dist/types/Foo.d.svelte.ts`.
+- Utilisez la condition d'export `svelte` plutôt que vous reposer sur le champ racine `svelte` qui
+est maintenant legacy. Si vous choisissez de garder ce champ, mettez également son chemin à jour.
+- Si utilisiez `kit.files.lib` pour changer le dossier d'entrées, passez plutôt `--input`. Remplacez
+`$lib` et tout alias SvelteKit personnalisé par des [imports de sous-chemin](#Best-practices) dans
+votre fichier `package.json`, de cette manière : `"#lib/*": "./src/lib/*"`.
+- Utilisez l'extension `.svelte` pour vos composants. `svelte-package` n'exécute plus les
+pré-processeurs et ne supporte plus les extensions de composants personnalisées. Si votre composants
+de librairie nécessite du pré-processing, créez un processus en deux étapes au sein duquel vous
+générez dans un premier temps les fichiers pré-processés dans un dossier temporaire, puis lancez le
+packaging dans ce dossier.
+- Si vous écrasiez précédemment une déclaration générée par une déclaration écrite à la main,
+[renommez le fichier écrit à la main, ou utilisez `--no-types`](#TypeScript). Les déclarations qui
+rentrent en conflit provoquent désormais une erreur de compilation.

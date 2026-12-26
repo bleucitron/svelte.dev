@@ -13,10 +13,15 @@ Les pages suivantes documentent ces fonctionnalités pour :
 - les personnes utilisant toujours Svelte 3/4
 - les personnes utilisant Svelte 5, mais avec des composants n'ayant pas encore été migrés
 
-Puisque la syntaxe de Svelte 3/4 fonctionne toujours en Svelte 5, nous distinguerons entre le _mode
-legacy_ et le _mode runes_. Si un composant est en mode runes (que vous simplement activer en
-utilisant les runes, ou en définissant explicitement l'option de compilateur `runes: true`), les
-fonctionnalités du mode legacy n'y sont plus disponibles.
+Le mode legacy est déprécié. Si un composant repose sur la réactivité legacy ou désactive
+explicitement les runes, le compilateur génère un avertissement
+[`legacy_mode_deprecated`](compiler-warnings#legacy_mode_deprecated) une fois par composant. Un
+composant qui n'a pas besoin de runes, comme les composants qui ne contiennent que du markup
+statique, n'ont rien besoin de changer.
+
+Une fois qu'un composant est en _mode runes_ (ce que vous pouvez activer en utilisant les runes, ou
+en définissant explicitement l'option de compilateur `runes: true`), les fonctionnalités du mode
+legacy ne sont alors plus disponibles.
 
 Les composants qui utilisent explicitement le mode legacy, à cause de la présence de
 `<svelte:options runes={false} />`, de l'option de compilateur `runes: false`, de `export let`, de

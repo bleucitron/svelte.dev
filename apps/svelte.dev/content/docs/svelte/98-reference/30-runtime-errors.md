@@ -31,6 +31,12 @@ valeur est rendue disponible. Mais puisque nous utilisons un effet, ceci ne peut
 lors de l'initialisation d'un composant ou dans une balise de
 [déclaration](/docs/svelte/declaration-tags).
 
+### bind_device_pixel_content_box_unsupported
+
+```
+`bind:devicePixelContentBoxSize` is not supported by this browser. Use `bind:contentBoxSize` if CSS pixel sizes are sufficient
+```
+
 ### bind_invalid_checkbox_value
 
 ```

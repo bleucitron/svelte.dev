@@ -129,6 +129,23 @@ let selected = $derived(items[index]);
 d'`items` sous-jacent. Si `items` n'était _pas_ profondément réactif, muter `selected` n'aurait
 aucun effet.
 
+## `$derived.deep`
+
+> [!NOTE] `$derived.deep` est disponible depuis Svelte 5.63.
+
+Comme `$derived`, `$derived.deep` peut uniquement être utilisée dans une déclaration. Elle
+transforme les tableaux et les objets simples en [proxies profondément
+réactifs]($state-#Deep-state), à la fois lorsque l'expression est évaluée et lorsque vous écrasez la
+valeur dérivée :
+
+```js
+let user = $state('Ada');
+let draft = $derived.deep({ name: user });
+
+draft = { name: 'Grace' };
+draft.name = 'Grace Hopper'; // toujours réactif
+```
+
 ## Déstructuration [!VO]Destructuring
 
 Si vous utilisez la déstructuration avec une déclaration `$derived`, les variables en résultant

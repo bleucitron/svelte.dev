@@ -149,6 +149,20 @@ Svelte fournit des implémentations réactives de classes intégrées comme `Set
 `URL` que vous pouvez importer depuis [`svelte/reactivity`](svelte-reactivity).
 
 
+## `$state.deep`
+
+> [!NOTE] `$state.deep` est disponible depuis Svelte 5.63.
+
+Dans une déclaration, `$state.deep` se comporte exactement comme `$state`. Vous pouvez également
+l'utiliser partout où une expression est autorisée, par exemple pour renvoyer un proxy profondément
+réactif depuis une fonction :
+
+```js
+function createTodo() {
+	return $state.deep({ done: false, text: '' });
+}
+```
+
 ## `$state.raw`
 
 Si vous ne souhaitez pas que les objets et tableaux soient profondément réactifs, vous pouvez

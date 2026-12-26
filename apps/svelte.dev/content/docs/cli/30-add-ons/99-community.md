@@ -118,6 +118,11 @@ avant de faire des modifications.
 reproduire, prévoyez la possibilité d'une mise à jour incrémentale lorsqu'approprié, ou arrêtez le
 processus si vous ne pouvez pas continuer sans risques.
 
+`dependencyVersion` résout les références `catalog:` et `catalog:name` dans les workspaces pnpm,
+Yarn et Bun. Utilisez `sv.dependency` et `sv.devDependency` pour demander des changements de version
+plutôt que de remplacer ces références dans le fichier `package.json`. Le CLI vous demande
+l'autorisation avant de mettre à jour les entrées partagées.
+
 Utilisez `setup` et `unsupported(reason)` pour définir des pré-requis au niveau du projet, comme
 requérir SvelteKit. Dans `run`, inspectez les fichiers existants ou utilisez
 `dependencyVersion(packageName)` avant de mettre des modifications en queue. Si vous trouvez une
