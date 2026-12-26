@@ -1,5 +1,6 @@
 ---
 title: Paramètres optionnels
+tags: routing
 ---
 
 Dans le premier chapitre sur le [routing](/tutorial/kit/pages), nous avons vu comment créer des

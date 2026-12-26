@@ -1,5 +1,6 @@
 ---
 title: Bases
+tags: errors
 ---
 
 Il y a deux principaux types d'erreurs dans SvelteKit — les erreurs _d'application_ et les erreurs

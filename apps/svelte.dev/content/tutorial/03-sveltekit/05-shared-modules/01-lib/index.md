@@ -1,5 +1,6 @@
 ---
 title: "L\'import de sous-chemin #lib"
+tags: lib
 ---
 
 Puisque SvelteKit utilise un routeur basé sur le système de fichiers, il est naturel de placer les

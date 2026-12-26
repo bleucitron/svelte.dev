@@ -1,5 +1,6 @@
 ---
 title: $app/env/private
+tags: env
 ---
 
 Des variables d'environnement — comme des clés d'API ou des identifiants de base de données —

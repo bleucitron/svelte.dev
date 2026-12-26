@@ -1,5 +1,6 @@
 ---
 title: Données de page
+tags: load
 path: /blog
 ---
 

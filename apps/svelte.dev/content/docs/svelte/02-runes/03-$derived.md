@@ -135,7 +135,7 @@ aucun effet.
 
 Comme `$derived`, `$derived.deep` peut uniquement être utilisée dans une déclaration. Elle
 transforme les tableaux et les objets simples en [proxies profondément
-réactifs]($state-#Deep-state), à la fois lorsque l'expression est évaluée et lorsque vous écrasez la
+réactifs]($state#Deep-state), à la fois lorsque l'expression est évaluée et lorsque vous écrasez la
 valeur dérivée :
 
 ```js

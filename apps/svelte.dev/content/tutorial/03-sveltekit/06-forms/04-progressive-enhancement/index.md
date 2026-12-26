@@ -1,5 +1,6 @@
 ---
 title: Amélioration progressive
+tags: enhance
 ---
 
 Puisque nous utilisont un `<form>`, notre application fonctionne même si l'utilisateur ou
@@ -22,19 +23,19 @@ Importez la fonction `enhance` depuis `$apps/forms`...
 </script>
 ```
 
-... et ajoutez la directive `use:enhance` aux éléments `<form>` :
+... et [attachez-la](/docs/svelte/@attach) aux éléments `<form>` :
 
 ```svelte
 /// file: src/routes/+page.svelte
-<form method="POST" action="?/create" +++use:enhance+++>
+<form method="POST" action="?/create" +++{@attach enhance()}+++>
 ```
 
 ```svelte
 /// file: src/routes/+page.svelte
-<form method="POST" action="?/delete" +++use:enhance+++>
+<form method="POST" action="?/delete" +++{@attach enhance()}+++>
 ```
 
-Et c'est tout ! Désormais, lorsque JavaScript est accessible, `use:enhance` va émuler le
+Et c'est tout ! Désormais, lorsque JavaScript est accessible, `enhance` va émuler le
 comportement natif du navigateur à l'exception du rechargement complet de la page. Il va donc :
 
 - mettre à jour la prop `form`

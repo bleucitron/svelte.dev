@@ -1,5 +1,6 @@
 ---
 title: page
+tags: app-state
 ---
 
 SvelteKit rend disponibles en lecture seule trois objets d'état via le module `$app/state` — `page`,

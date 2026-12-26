@@ -41,6 +41,7 @@ export default defineConfig({
 				// Voir plus bas pour une explication de ces options
 				persistState: true,
 				remoteBindings: true,
+				inspectorPort: 9229,
 				worker: true
 			})
 		})
@@ -61,6 +62,11 @@ de Cloudflare.
 Voir `remoteBindings` dans la [documentation du plugin
 Vite](https://developers.cloudflare.com/workers/vite-plugin/reference/api/#interface-pluginconfig)
 de Cloudflare.
+
+### inspectorPort
+
+Consultez la section `inspectorPort` dans la [documentation du plugin Vite de
+Cloudflare](https://developers.cloudflare.com/workers/vite-plugin/reference/api/#interface-pluginconfig).
 
 ### worker
 

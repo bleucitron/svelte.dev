@@ -1,5 +1,173 @@
 [
 	{
+		"path": "/tutorial/kit/env-private",
+		"breadcrumbs": [
+			"Tutoriel",
+			"SvelteKit avancé",
+			"Variables d'environnement",
+			"$app/env/private"
+		],
+		"tags": [
+			"env"
+		]
+	},
+	{
+		"path": "/tutorial/kit/invalidation",
+		"breadcrumbs": [
+			"Tutoriel",
+			"SvelteKit avancé",
+			"Chargement avancé",
+			"Invalidation"
+		],
+		"tags": [
+			"invalidation"
+		]
+	},
+	{
+		"path": "/tutorial/kit/universal-load-functions",
+		"breadcrumbs": [
+			"Tutoriel",
+			"SvelteKit avancé",
+			"Chargement avancé",
+			"Fonctions load avancées"
+		],
+		"tags": [
+			"load"
+		]
+	},
+	{
+		"path": "/tutorial/kit/optional-params",
+		"breadcrumbs": [
+			"Tutoriel",
+			"SvelteKit avancé",
+			"Routing avancé",
+			"Paramètres optionnels"
+		],
+		"tags": [
+			"routing"
+		]
+	},
+	{
+		"path": "/tutorial/kit/preload",
+		"breadcrumbs": [
+			"Tutoriel",
+			"SvelteKit avancé",
+			"Options de liens",
+			"Préchargement"
+		],
+		"tags": [
+			"preloading"
+		]
+	},
+	{
+		"path": "/tutorial/kit/page-options",
+		"breadcrumbs": [
+			"Tutoriel",
+			"SvelteKit avancé",
+			"Page options",
+			"Bases"
+		],
+		"tags": [
+			"page-options"
+		]
+	},
+	{
+		"path": "/tutorial/kit/handle",
+		"breadcrumbs": [
+			"Tutoriel",
+			"SvelteKit avancé",
+			"Hooks",
+			"handle"
+		],
+		"tags": [
+			"hooks"
+		]
+	},
+	{
+		"path": "/tutorial/kit/error-basics",
+		"breadcrumbs": [
+			"Tutoriel",
+			"Bases de SvelteKit",
+			"Erreurs et redirections",
+			"Bases"
+		],
+		"tags": [
+			"errors"
+		]
+	},
+	{
+		"path": "/tutorial/kit/page-state",
+		"breadcrumbs": [
+			"Tutoriel",
+			"Bases de SvelteKit",
+			"$app/state",
+			"page"
+		],
+		"tags": [
+			"app-state"
+		]
+	},
+	{
+		"path": "/tutorial/kit/progressive-enhancement",
+		"breadcrumbs": [
+			"Tutoriel",
+			"Bases de SvelteKit",
+			"Forms",
+			"Amélioration progressive"
+		],
+		"tags": [
+			"enhance"
+		]
+	},
+	{
+		"path": "/tutorial/kit/the-form-element",
+		"breadcrumbs": [
+			"Tutoriel",
+			"Bases de SvelteKit",
+			"Formulaires",
+			"L'élément <form>"
+		],
+		"tags": [
+			"forms"
+		]
+	},
+	{
+		"path": "/tutorial/kit/lib",
+		"breadcrumbs": [
+			"Tutoriel",
+			"Bases de SvelteKit",
+			"Modules partagés",
+			"L'import de sous-chemin #lib"
+		],
+		"tags": [
+			"lib"
+		]
+	},
+	{
+		"path": "/tutorial/kit/page-data",
+		"breadcrumbs": [
+			"Tutoriel",
+			"Bases de SvelteKit",
+			"Charger des données",
+			"Données de page"
+		],
+		"tags": [
+			"load"
+		]
+	},
+	{
+		"path": "/tutorial/kit/pages",
+		"breadcrumbs": [
+			"Tutoriel",
+			"Bases de SvelteKit",
+			"Routing",
+			"Pages"
+		],
+		"tags": [
+			"routing"
+		]
+	},
+	{
 		"path": "/tutorial/svelte/key-blocks",
 		"breadcrumbs": [
 			"Tutoriel",

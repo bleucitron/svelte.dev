@@ -1,5 +1,6 @@
 ---
 title: handle
+tags: hooks
 ---
 
 SvelteKit fournit différents _hooks_, qui sont des manières d'intercepter et surcharger le

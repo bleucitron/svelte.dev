@@ -1,5 +1,6 @@
 ---
 title: Préchargement
+tags: preloading
 ---
 
 Dans cet exercice, les routes `/slow-a` et `/slow-b` ont toutes les deux des délais artificiels dans

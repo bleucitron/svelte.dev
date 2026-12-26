@@ -128,7 +128,7 @@ utiliser le module [`$service-worker`](<#$service-worker-(removed)>), désormais
 
 ## `$app/forms`
 
-Les formulaires utilisant [`use:enhance`]($app-forms#enhance) qui précisent une `action` sur une
+Les formulaires utilisant [`enhance`]($app-forms#enhance) qui précisent une `action` sur une
 page différente vont naviguer vers cette page lors de la soumission, plutôt que de rester sur la
 page courante. Ceci permet d'assurer que le comportement amélioré est plus proche du comportement
 natif, non amélioré par SvelteKit.
@@ -534,8 +534,8 @@ configuration Vite afin qu'il puisse bénéficier de `await` lors du rendu.
 
 Les réponses améliorées d'actions de formulaire utilisent désormais le code de statut HTTP passé à
 `fail(...)` plutôt que de systématiquement renvoyer `200`. Si vous inspectez les codes de statut des
-soumissions de formulaire amélioriées (par exemple dans un callback `use:enhance` ou lors de tests),
-ces codes réflètent désormais la valeur passée à `fail`.
+soumissions de formulaire amélioriées (par exemple dans un callback `enhance` ou lors de tests), ces
+codes réflètent désormais la valeur passée à `fail`.
 
 ### Les sourcemaps sont appliquées [!VO]Sourcemaps are applied
 

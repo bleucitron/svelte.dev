@@ -1,8 +1,8 @@
 ---
-title: Personnaliser use:enhance
+title: Personnaliser enhance
 ---
 
-Avec `use:enhance`, nous pouvons aller plus loin que simplement nous contenter d'émuler le
+Avec `enhance`, nous pouvons aller plus loin que simplement nous contenter d'émuler le
 comportement natif du navigateur. En fournissant un callback, nous pouvons ajouter des choses comme
 des **états d'attente** et des **interfaces optimistes**. Simulons un réseau dégradé en ajoutant un
 retard artificiel sur nos deux actions :
@@ -39,21 +39,21 @@ quelque chose ne va pas. Pour résoudre cela, ajoutons un état local...
 </script>
 ```
 
-... et activons `creating` dans le premier `use:enhance` :
+... et activons `creating` dans le premier `enhance` :
 
 ```svelte
 /// file: src/routes/+page.svelte
 <form
 	method="POST"
 	action="?/create"
-+++	use:enhance={() => {
++++	{@attach enhance(() => {
 		creating = true;
 
 		return async ({ update }) => {
 			await update();
 			creating = false;
 		};
-	}}+++
+	})}+++
 >
 	<label>
 		ajouter une tâche :
@@ -92,13 +92,13 @@ quelque chose — nous pouvons juste mettre à jour l'interface immédiatement :
 			<form
 				method="POST"
 				action="?/delete"
-				+++use:enhance={() => {
+				+++{@attach enhance(() => {
 					deleting = [...deleting, todo.id];
 					return async ({ update }) => {
 						await update();
 						deleting = deleting.filter((id) => id !== todo.id);
 					};
-				}}+++
+				})}+++
 			>
 				<input type="hidden" name="id" value={todo.id} />
 				<button aria-label="Marquer comme fait">✔</button>
@@ -110,6 +110,6 @@ quelque chose — nous pouvons juste mettre à jour l'interface immédiatement :
 </ul>
 ```
 
-> [!NOTE] `use:enhance` est très personnalisable — vous pouvez annuler des soumissions avec
+> [!NOTE] `enhance` est très personnalisable — vous pouvez annuler des soumissions avec
 > `cancel()`, gérer les redirections, contrôler la réinitialisation du formulaire, parmi d'autres.
 > [Voir la documentation](/docs/kit/$app-forms#enhance) pour plus de détails.

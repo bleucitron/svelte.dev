@@ -381,6 +381,7 @@ const FEATURED: {
 	{
 		title: 'Outillage dev',
 		packages: [
+			{ name: '@sveltejs/vite-devtools-svelte' },
 			{ name: 'svelte-render-scan', description: 'Outil de déboggage visuel' },
 			{ name: 'svelte-inspect-value', description: "Composant permettant d'inspecter des valeurs" },
 			{ name: 'sonda', description: 'Un analyseur et visualiseur de bundle universel' }
@@ -497,6 +498,11 @@ const FEATURED: {
 		]
 	}
 ];
+
+/** npm dist-tag that `sync-packages` reads instead of `latest` */
+const DIST_TAGS: Record<string, string> = {
+	'svelte-kit-sst': 'two'
+};
 
 const OFFICIAL = [
 	/^@sveltejs\//,
@@ -809,6 +815,7 @@ function calculate_homepage(pkg: PackageKey & PackageNpm): string {
 
 export const PACKAGES_META = {
 	FEATURED,
+	DIST_TAGS,
 
 	calculate_description,
 	calculate_homepage,

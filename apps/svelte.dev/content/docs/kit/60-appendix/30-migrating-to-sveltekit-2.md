@@ -204,7 +204,7 @@ depuis le HTML généré par le serveur.
 
 ## `form` et `data` ont été supprimées des callbacks `use:enhance` [!VO]`form` and `data` have been removed from `use:enhance` callbacks
 
-Si vous fournissez un callback à [`use:enhance`](form-actions#Progressive-enhancement-use:enhance),
+Si vous fournissez un callback à [`use:enhance`](form-actions#Progressive-enhancement-enhance),
 celui-ci sera exécuté avec un objet contenant différentes propriétés pratiques.
 
 Avec SvelteKit 1, ces propriétés incluaient `form` et `data`. Ces dernières ont été dépréciées il y

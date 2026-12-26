@@ -1,5 +1,6 @@
 ---
 title: Pages
+tags: routing
 ---
 
 SvelteKit utilise un routeur basé sur votre système de fichiers, ce qui signifie que les _routes_ de

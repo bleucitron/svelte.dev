@@ -1,5 +1,6 @@
 ---
 title: Bases
+tags: page-options
 ---
 
 Dans le chapitre sur le [chargement de données](/tutorial/kit/page-data), nous avons vu comment vous

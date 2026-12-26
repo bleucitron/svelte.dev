@@ -184,7 +184,7 @@ de `false` à `true` :
 	...
 	{#if success}
 		<p in:slide>Succès</p>
-	{/each}
+	{/if}
 {/if}
 ```
 

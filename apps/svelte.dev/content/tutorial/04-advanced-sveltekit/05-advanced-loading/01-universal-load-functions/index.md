@@ -1,5 +1,6 @@
 ---
 title: Fonctions de chargement universelles
+tags: load
 ---
 
 Dans une [section précédente sur le chargement](page-data), nous avons chargé des données sur le

@@ -69,10 +69,10 @@ vers la page :
 ```
 
 Soumettre ce formulaire vous amène sur la page `/login`, peu importe si l'action a réussi ou échoué
-— c'est ce que fait le navigateur, et [`use:enhance`](#Progressive-enhancement-use:enhance) émule ce
+— c'est ce que fait le navigateur, et [`enhance`](#Progressive-enhancement-enhance) émule ce
 comportement. Si vous préférez rester sur la page courante et gérer le résultat sur place, il y a
 une méthode pour cela dans la section sur l'[amélioration
-progressive](#Progressive-enhancement-use:enhance).
+progressive](#Progressive-enhancement-enhance).
 
 ## Actions nommées [!VO]Named actions
 
@@ -206,7 +206,7 @@ l'utilisateur ou l'utilisatrice afin qu'il ou elle ré-essaye. La fonction `fail
 renvoyer un statut HTTP (généralement 400 ou 422, dans le cas d'erreurs de validation) avec les
 données. Le statut est rendu disponible via `page.status` et les données via `form` :
 
-Lorsque vous utilisez `use:enhance` (ou que vous faites une requête `fetch` avec l'en-tête `accept:
+Lorsque vous utilisez `enhance` (ou que vous faites une requête `fetch` avec l'en-tête `accept:
 application/json`), le code HTTP de réponse va correspondre au code de statut passé à `fail`.
 Lorsqu'une action renvoie des données, la réponse aura un statut 200, et lorsqu'elle ne renvoie rien
 (c-à-d `undefined`), la réponse aura un statut 204. Ceci facilite le suivi des soumissions de
@@ -397,10 +397,10 @@ JavaScript côté client](https://kryogenix.org/code/browser/everyonehasjs.html)
 été impliqué. C'est super, mais lorsque JavaScript _est_ disponible, nous pouvons améliorer
 progressivement nos interactions de formulaire pour fournir une meilleure expérience utilisateur.
 
-### use:enhance
+### enhance
 
-La manière la plus simple d'améliorer un formulaire progressivement est d'ajouter l'action
-`use:action` :
+La manière la plus simple d'améliorer un formulaire progressivement est d'ajouter
+l'[attachement](/docs/svelte/@attach) `enhance` :
 
 ```svelte
 /// file: src/routes/login/+page.svelte
@@ -411,19 +411,19 @@ La manière la plus simple d'améliorer un formulaire progressivement est d'ajou
 	let { form } = $props();
 </script>
 
-<form method="POST" +++use:enhance+++>
+<form method="POST" +++{@attach enhance()}+++>
 ```
 
-> [!NOTE] `use:enhance` peut uniquement être utilisé avec des formulaires qui ont `method="POST"` et
+> [!NOTE] `enhance` peut uniquement être utilisé avec des formulaires qui ont `method="POST"` et
 > pointent vers des actions définies dans un fichier `+page.server.js`. Cela ne fonctionnera pas
 > avec `method="GET"`, qui est le fonctionnement par défaut pour des formulaires sans méthode
-> précisée. Utiliser `use:enhance` sur des formulaires sans `method="POST"` ou cibler un endpoint
+> précisée. Utiliser `enhance` sur des formulaires sans `method="POST"` ou cibler un endpoint
 > `+server.js` va provoquer une erreur.
 
-> [!NOTE] Oui, il peut y avoir de la confusion entre l'action `enhance` et `<form action>`, qui sont
-> toutes les deux appelées "action". Cette documentation est pleine d'actions. Désolé.
+> [!LEGACY] Avant SvelteKit 3.7.0 `enhance` pouvait uniquement être utilisé en tant qu'action
+[action](/docs/svelte/use) de cette manière `<form method="POST" use:enhance>`.
 
-Sans argument, `use:enhance` va émuler le comportement natif du navigateur, simplement sans le
+Sans argument, `enhance()` va émuler le comportement natif du navigateur, simplement sans le
 rechargement complet de la page. Plus précisément, cela va :
 
 - si l'action est sur la page sur laquelle vous êtes en train de soumettre le formulaire, émule un
@@ -471,9 +471,9 @@ comportement que SvelteKit 2 :
 <form
 	method="POST"
 	action="/other/page?/subscribe"
-	use:enhance={() => async ({ update }) => {
+	{@attach enhance(() => async ({ update }) => {
 		await update({ navigate: false });
-	}}
+	})}
 >
 ```
 
@@ -481,7 +481,7 @@ Le résultat est appliqué à la page sur laquelle vous vous trouvez : les propr
 `page.form` et `page.status` sont mises à jour, et les erreurs déclenchent le rendu de la frontière
 `+error` la plus proche de la route courante.
 
-### Personnaliser use:enhance [!VO]Customising use:enhance
+### Personnaliser enhance [!VO]Customising enhance
 
 Pour personnaliser le comportement, vous pouvez fournir une `SubmitFunction` qui sera exécutée
 immédiatement avant la soumission du formulaire, et (optionnellement) renvoyer un callback qui
@@ -490,7 +490,7 @@ fournira une `ActionResult`.
 ```svelte
 <form
 	method="POST"
-	use:enhance={({ formElement, formData, action, cancel, submitter }) => {
+	{@attach enhance(({ formElement, formData, action, cancel, submitter }) => {
 		// `formElement` est l'élément `<form>`
 		// `formData` est son objet `FormData` qui est sur le point d'être soumis
 		// `action` est l'URL vers laquelle le formulaire pointe
@@ -502,7 +502,7 @@ fournira une `ActionResult`.
 			// `update` est une fonction qui déclenche la logique qui aurait été exécutée par défaut si ce
 			// callback n'avait pas été défini
 		};
-	}}
+	})}
 >
 ```
 
@@ -524,7 +524,7 @@ utilisez `applyAction` sur le résultat :
 
 <form
 	method="POST"
-	use:enhance={({ formElement, formData, action, cancel }) => {
+	{@attach enhance(({ formElement, formData, action, cancel }) => {
 		return async ({ result }) => {
 			// `result` est un objet `ActionResult`
 +++			if (result.type === 'redirect') {
@@ -533,7 +533,7 @@ utilisez `applyAction` sur le résultat :
 				await applyAction(result);
 			}+++
 		};
-	}}
+	})}
 >
 ```
 
@@ -567,8 +567,8 @@ plus pertinent.
 
 ### Gestionnaire personnalisé d'évènement [VO]Custom event listener
 
-Nous pouvons également implémenter de l'amélioration progressive nous-même, sans `use:enhance`, avec
-un gestionnaire d'évènement normal sur l'élément `<form>` :
+Nous pouvons également implémenter de l'amélioration progressive nous-même, sans `enhance`, avec un
+gestionnaire d'évènement normal sur l'élément `<form>` :
 
 ```svelte
 <!--- file: src/routes/login/+page.svelte --->

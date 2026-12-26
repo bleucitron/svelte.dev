@@ -1,5 +1,6 @@
 ---
 title: L'élément <form>
+tags: forms
 ---
 
 Dans le chapitre sur le [chargement des données](page-data), nous avons vu comment récupérer des
